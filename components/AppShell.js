@@ -22,6 +22,7 @@ export default function AppShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const handleNavClick = (item, event) => {
+    if (item.href !== '/account') setExpandedNav(false);
     if (item.href === '/feed' && pathname === '/feed') {
       event.preventDefault();
       const screen = document.querySelector('.protlys-app .screen');
@@ -33,6 +34,7 @@ export default function AppShell({ children }) {
   const [chatMode,setChatMode]=useState(false);
   const [overlayOpen,setOverlayOpen]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
+  const [expandedNav,setExpandedNav]=useState(false);
   const [signOutConfirm,setSignOutConfirm]=useState(false);
   const [signingOut,setSigningOut]=useState(false);
   const [signOutError,setSignOutError]=useState('');
@@ -148,6 +150,24 @@ export default function AppShell({ children }) {
     }
     .protlys-app .feed-post-type-selector button svg { flex:0 0 13px;width:13px;height:13px; }
     .protlys-app .profile-comment a:hover { text-decoration:underline!important; }
+    .protlys-app .hub-expand-backdrop { position:fixed;inset:0;z-index:9997;background:transparent; }
+    .protlys-app .hub-expand-panel { position:fixed;left:50%;bottom:calc(88px + var(--protlys-system-bottom-inset, env(safe-area-inset-bottom, 0px)));z-index:10000;width:min(408px,calc(100vw - 24px));box-sizing:border-box;padding:14px;border:1px solid rgba(255,255,255,.72);border-radius:26px;background:color-mix(in srgb,var(--white) 91%,transparent);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);box-shadow:0 22px 64px rgba(15,42,74,.2);transform:translate(-50%,12px) scale(.97);transform-origin:bottom center;opacity:0;animation:protlys-nav-expand 360ms cubic-bezier(.2,.85,.25,1.12) forwards; }
+    .protlys-app .hub-expand-head { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 3px 12px; }
+    .protlys-app .hub-expand-eyebrow { color:var(--ink-45);font-size:10px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase; }
+    .protlys-app .hub-expand-title { margin-top:3px;color:var(--ink);font-size:17px;font-weight:850;letter-spacing:-.4px; }
+    .protlys-app .hub-expand-close { width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer; }
+    .protlys-app .hub-expand-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+    .protlys-app .hub-expand-link { display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:12px;font-weight:800;transition:transform 180ms cubic-bezier(.2,.8,.2,1),background 180ms ease,border-color 180ms ease; }
+    .protlys-app .hub-expand-link:active { transform:scale(.96);background:var(--green-soft);border-color:var(--green); }
+    .protlys-app .hub-expand-link-icon { display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:16px; }
+    .protlys-app .hub-expand-profile { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--white); }
+    .protlys-app .hub-expand-profile-copy { min-width:0; }
+    .protlys-app .hub-expand-profile-name { color:var(--ink);font-size:13px;font-weight:850; }
+    .protlys-app .hub-expand-profile-meta { margin-top:3px;color:var(--ink-45);font-size:11px; }
+    .protlys-app .hub-expand-profile-action { flex:0 0 auto;padding:10px 13px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:11px;font-weight:850; }
+    @keyframes protlys-nav-expand { 0% { transform:translate(-50%,16px) scale(.94);opacity:0; } 65% { transform:translate(-50%,-2px) scale(1.01);opacity:1; } 100% { transform:translate(-50%,0) scale(1);opacity:1; } }
+    @media (min-width:900px) { .protlys-app .hub-expand-backdrop,.protlys-app .hub-expand-panel { display:none!important; } }
+    @media (prefers-reduced-motion:reduce) { .protlys-app .hub-expand-panel { animation:none;transform:translateX(-50%);opacity:1; } .protlys-app .hub-expand-link { transition:none; } }
     .protlys-app .bottom-nav {
       align-items:stretch!important;
       position:relative;
@@ -367,6 +387,25 @@ export default function AppShell({ children }) {
 
     <section className="screen active">{children}</section>
 
+    {expandedNav&&!chatMode&&!overlayOpen ? <>
+      <div className="hub-expand-backdrop" onClick={()=>setExpandedNav(false)} aria-hidden="true" />
+      <section className="hub-expand-panel" role="dialog" aria-label="Protlys workspace shortcuts">
+        <div className="hub-expand-head">
+          <div><div className="hub-expand-eyebrow">Protlys workspace</div><div className="hub-expand-title">Your Hub, at a glance</div></div>
+          <button type="button" className="hub-expand-close" aria-label="Close expanded navigation" onClick={()=>setExpandedNav(false)}>×</button>
+        </div>
+        <div className="hub-expand-grid">
+          <Link className="hub-expand-link" href="/library" onClick={()=>setExpandedNav(false)}><span className="hub-expand-link-icon">✦</span><span>Blog and learn</span></Link>
+          <Link className="hub-expand-link" href="/leaderboard" onClick={()=>setExpandedNav(false)}><span className="hub-expand-link-icon">♛</span><span>Leaderboard</span></Link>
+          <Link className="hub-expand-link" href="/invite" onClick={()=>setExpandedNav(false)}><span className="hub-expand-link-icon">＋</span><span>Invite friends</span></Link>
+          <Link className="hub-expand-link" href="/help" onClick={()=>setExpandedNav(false)}><span className="hub-expand-link-icon">?</span><span>Help and feedback</span></Link>
+        </div>
+        <div className="hub-expand-profile">
+          <div className="hub-expand-profile-copy"><div className="hub-expand-profile-name">Your Protlys account</div><div className="hub-expand-profile-meta">Dashboard, goals and personal progress</div></div>
+          <Link className="hub-expand-profile-action" href="/account" onClick={()=>setExpandedNav(false)}>Open dashboard</Link>
+        </div>
+      </section>
+    </> : null}
     {!chatMode&&!overlayOpen&&<nav className="bottom-nav" role="navigation" aria-label="Protlys Hub primary navigation" >
       {NAV_ITEMS.map(item=>{
         const isActive=pathname===item.href;
@@ -374,7 +413,7 @@ export default function AppShell({ children }) {
         const content=<>{item.icon}<span className="nav-label">{item.label}</span>{item.badge ? <span className="nav-badge" aria-hidden="true" /> : null}</>;
         return item.href==='/challenges'
           ? <a {...commonProps} href="/challenges" onClick={e=>{e.stopPropagation();}}>{content}</a>
-          : <Link {...commonProps} href={item.href} onClick={e=>handleNavClick(item,e)}>{content}</Link>;
+          : <Link {...commonProps} href={item.href} onClick={e=>{if(item.href==='/account')setExpandedNav(value=>!value);handleNavClick(item,e);}}>{content}</Link>;
       })}
     </nav>}
   </div>
