@@ -379,7 +379,6 @@ export default function AppShell({ children }) {
         </button>
       </div>
     ) : null}
-    {!chatMode && !overlayOpen && <DotClient />}
     {menuOpen && !chatMode ? (
       <div className="hub-menu-overlay" onClick={()=>setMenuOpen(false)}>
         <aside id="protlys-hub-menu" className="hub-menu-drawer" role="dialog" aria-modal="true" aria-label="Protlys Hub menu" onClick={e=>e.stopPropagation()}>
@@ -429,5 +428,6 @@ export default function AppShell({ children }) {
       })}
     </nav>}
   </div>
+  {!chatMode && !overlayOpen && <DotClient />}
 </div>;
 }
