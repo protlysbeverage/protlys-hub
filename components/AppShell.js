@@ -312,7 +312,7 @@ export default function AppShell({ children }) {
     .protlys-app .brand-link .logo { display:block!important;width:auto!important;height:auto!important;max-width:min(60vw,260px)!important;max-height:54px!important;object-fit:contain!important; }
     .protlys-app .app-header {
       grid-column:2;grid-row:1;position:sticky!important;top:0!important;
-      display:grid!important;grid-template-columns:1fr auto 1fr!important;
+      display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px 44px!important;
       align-items:center!important;min-height:76px!important;height:auto!important;
       padding:9px calc(14px + env(safe-area-inset-right, 0px)) 9px calc(14px + env(safe-area-inset-left, 0px))!important;
       background:var(--paper)!important;border-bottom:1px solid var(--line)!important;
@@ -327,7 +327,7 @@ export default function AppShell({ children }) {
       grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
     }
     .protlys-app .app-header > .menu-header-button {
-      grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+      grid-column:4!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
       display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
       min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
       flex:none!important;box-sizing:border-box!important;
@@ -374,6 +374,7 @@ export default function AppShell({ children }) {
       <div className="app-header">
         <ThemeToggle />
         <Link className="brand-link" href="/" aria-label="Protlys Hub home"><img className="logo" src={darkTheme ? "/protlys-logo-dark.png" : logoSrc} alt="Protlys" width="2000" height="973" /></Link>
+        {!overlayOpen && <DotClient />}
         <button type="button" className="menu-header-button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="protlys-hub-menu" onClick={()=>setMenuOpen(true)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -428,6 +429,5 @@ export default function AppShell({ children }) {
       })}
     </nav>}
   </div>
-  {!chatMode && !overlayOpen && <DotClient />}
 </div>;
 }
