@@ -308,9 +308,30 @@ export default function AppShell({ children }) {
     }
     .protlys-app .disclaimer { display:none!important; }
     .protlys-app .desktop-sidebar { display:none; }
-    .protlys-app .brand-link { display:flex;align-items:center;justify-content:center;text-decoration:none; }
-    .protlys-app .brand-link { position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:2!important;width:max-content!important;max-width:calc(100% - 180px)!important; }
-    .protlys-app .brand-link .logo { height:50px;width:auto;object-fit:contain;display:block; }
+    .protlys-app .brand-link { display:flex!important;align-items:center!important;justify-content:center!important;text-decoration:none!important;position:static!important;left:auto!important;top:auto!important;transform:none!important;z-index:auto!important;width:fit-content!important;max-width:min(60vw,260px)!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important; }
+    .protlys-app .brand-link .logo { display:block!important;width:auto!important;height:auto!important;max-width:min(60vw,260px)!important;max-height:54px!important;object-fit:contain!important; }
+    .protlys-app .app-header {
+      grid-column:2;grid-row:1;position:sticky!important;top:0!important;
+      display:grid!important;grid-template-columns:1fr auto 1fr!important;
+      align-items:center!important;min-height:76px!important;height:auto!important;
+      padding:9px calc(14px + env(safe-area-inset-right, 0px)) 9px calc(14px + env(safe-area-inset-left, 0px))!important;
+      background:var(--paper)!important;border-bottom:1px solid var(--line)!important;
+      box-sizing:border-box!important;gap:0!important;width:100%;min-width:0;
+    }
+    .protlys-app .app-header > .theme-toggle {
+      grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+      width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+      margin:0!important;flex:none!important;position:relative!important;box-sizing:border-box!important;
+    }
+    .protlys-app .app-header > .brand-link {
+      grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+    }
+    .protlys-app .app-header > .menu-header-button {
+      grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+      display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+      min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+      flex:none!important;box-sizing:border-box!important;
+    }
     @media (min-width:900px) {
       .protlys-app { min-height:100vh!important;background:#E4E3D6!important;display:flex!important;justify-content:center!important;align-items:flex-start!important;padding:28px!important; }
       .protlys-app .app-shell { width:min(1180px,100%)!important;max-width:none!important;min-height:calc(100vh - 56px)!important;height:auto!important;border-radius:28px!important;overflow:hidden!important;box-shadow:0 30px 70px -28px rgba(15,42,74,.35)!important;background:var(--paper)!important;display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important; }
@@ -324,26 +345,17 @@ export default function AppShell({ children }) {
       .protlys-app .sidebar-nav .nav-btn.active { background:var(--green-soft);color:var(--green-dark);font-weight:850; }
       .protlys-app .sidebar-spacer { flex:1; }
       .protlys-app .logo-dark { display:none!important; }
-    html.protlys-dark .protlys-app .logo-light { display:none!important; }
-    html.protlys-dark .protlys-app .logo-dark { display:block!important; }
-     .protlys-app .app-header { grid-column:2;grid-row:1;position:sticky!important;top:0!important;height:76px!important;padding:12px 28px!important;background:var(--paper)!important;display:flex!important;align-items:center!important;gap:14px!important;border-bottom:1px solid var(--line)!important;box-sizing:border-box!important; }
-      .protlys-app .app-header .theme-toggle { width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;margin:0!important;position:relative!important; }
-      .protlys-app .app-header .brand-link { flex:0 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important; }
-      .protlys-app .app-header .menu-header-button { margin-left:auto!important;flex:0 0 auto!important; }
-      .protlys-app .app-header > .theme-toggle { flex:0 0 44px!important; }
-      .protlys-app .app-header > .brand-link { flex:0 0 auto!important;min-width:0!important;justify-content:center!important; }
-      .protlys-app .app-header > .menu-header-button { flex:0 0 auto!important;margin-left:auto!important; }
-      .protlys-app .brand-link .logo { height:54px!important; }
+      html.protlys-dark .protlys-app .logo-light { display:none!important; }
+      html.protlys-dark .protlys-app .logo-dark { display:block!important; }
     }
     @media (max-width:899px) {
       .protlys-app .desktop-sidebar { display:none!important; }
-      .protlys-app .app-header { display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px 44px!important;min-height:calc(72px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px)))!important;height:calc(72px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px)))!important;padding:calc(9px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px))) 14px 9px!important;box-sizing:border-box!important; }
+      .protlys-app .app-header {
+        min-height:calc(72px + env(safe-area-inset-top, 0px))!important;
+        height:calc(72px + env(safe-area-inset-top, 0px))!important;
+        padding-top:calc(9px + env(safe-area-inset-top, 0px))!important;
+      }
       .protlys-app .screen .screen-pad:first-of-type { padding-top:12px!important; }
-      .protlys-app .app-header > .theme-toggle { grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important; }
-      .protlys-app .app-header > .brand-link { grid-column:2!important;grid-row:1!important;justify-self:center!important; }
-      .protlys-app .app-header > .protlys-prot-launch { grid-column:3!important;grid-row:1!important;justify-self:end!important; }
-      .protlys-app .app-header > .menu-header-button { grid-column:4!important;grid-row:1!important;justify-self:end!important;margin-left:0!important; }
-      .protlys-app .brand-link .logo { height:50px!important; }
     }
   `}</style>
 
@@ -362,12 +374,12 @@ export default function AppShell({ children }) {
       <div className="app-header">
         <ThemeToggle />
         <Link className="brand-link" href="/" aria-label="Protlys Hub home"><img className="logo" src={darkTheme ? "/protlys-logo-dark.png" : logoSrc} alt="Protlys" width="2000" height="973" /></Link>
-        {!overlayOpen && <DotClient />}
         <button type="button" className="menu-header-button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="protlys-hub-menu" onClick={()=>setMenuOpen(true)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     ) : null}
+    {!chatMode && !overlayOpen && <DotClient />}
     {menuOpen && !chatMode ? (
       <div className="hub-menu-overlay" onClick={()=>setMenuOpen(false)}>
         <aside id="protlys-hub-menu" className="hub-menu-drawer" role="dialog" aria-modal="true" aria-label="Protlys Hub menu" onClick={e=>e.stopPropagation()}>
