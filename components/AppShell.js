@@ -260,23 +260,43 @@ export default function AppShell({ children }) {
       .protlys-app .logo-dark { display:none!important; }
     html.protlys-dark .protlys-app .logo-light { display:none!important; }
     html.protlys-dark .protlys-app .logo-dark { display:block!important; }
-    .protlys-app .app-header { grid-column:2;grid-row:1;position:sticky!important;top:0!important;height:76px!important;padding:12px 28px!important;background:var(--paper)!important;display:flex!important;align-items:center!important;gap:14px!important;border-bottom:1px solid var(--line)!important;box-sizing:border-box!important; }
-      .protlys-app .app-header .theme-toggle { width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;margin:0!important;position:relative!important; }
-      .protlys-app .app-header .brand-link { flex:0 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important; }
-      .protlys-app .app-header .menu-header-button { margin-left:auto!important;flex:0 0 auto!important; }
-      .protlys-app .app-header > .theme-toggle { flex:0 0 44px!important; }
-      .protlys-app .app-header > .brand-link { flex:1 1 auto!important;min-width:0!important;justify-content:center!important; }
-      .protlys-app .app-header > .menu-header-button { flex:0 0 auto!important;margin-left:auto!important; }
-      .protlys-app .brand-link .logo { height:54px!important; }
+    .protlys-app .app-header {
+      grid-column:2;grid-row:1;position:sticky!important;top:0!important;
+      display:grid!important;grid-template-columns:1fr auto 1fr!important;
+      align-items:center!important;min-height:76px!important;height:auto!important;
+      padding:9px calc(14px + env(safe-area-inset-right, 0px)) 9px calc(14px + env(safe-area-inset-left, 0px))!important;
+      background:var(--paper)!important;border-bottom:1px solid var(--line)!important;
+      box-sizing:border-box!important;gap:0!important;width:100%;min-width:0;
+    }
+    .protlys-app .app-header > .theme-toggle {
+      grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+      width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+      margin:0!important;flex:none!important;position:relative!important;box-sizing:border-box!important;
+    }
+    .protlys-app .app-header > .brand-link {
+      grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+      display:flex!important;align-items:center!important;justify-content:center!important;
+      width:fit-content!important;min-width:0!important;max-width:min(60vw,260px)!important;
+      margin:0!important;padding:0!important;position:static!important;overflow:visible!important;
+    }
+    .protlys-app .app-header > .brand-link .logo {
+      display:block!important;width:auto!important;height:auto!important;max-width:min(60vw,260px)!important;
+      max-height:54px!important;object-fit:contain!important;flex:none!important;
+    }
+    .protlys-app .app-header > .menu-header-button {
+      grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+      display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+      min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+      flex:none!important;box-sizing:border-box!important;
     }
     @media (max-width:899px) {
       .protlys-app .desktop-sidebar { display:none!important; }
-      .protlys-app .app-header { display:grid!important;grid-template-columns:1fr auto 1fr!important;min-height:calc(72px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px)))!important;height:calc(72px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px)))!important;padding:calc(9px + var(--protlys-system-top-inset, env(safe-area-inset-top, 0px))) 14px 9px!important;box-sizing:border-box!important; }
+      .protlys-app .app-header {
+        min-height:calc(72px + env(safe-area-inset-top, 0px))!important;
+        height:calc(72px + env(safe-area-inset-top, 0px))!important;
+        padding-top:calc(9px + env(safe-area-inset-top, 0px))!important;
+      }
       .protlys-app .screen .screen-pad:first-of-type { padding-top:12px!important; }
-      .protlys-app .app-header > .theme-toggle { grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important; }
-      .protlys-app .app-header > .brand-link { grid-column:2!important;grid-row:1!important;justify-self:center!important; }
-      .protlys-app .app-header > .menu-header-button { grid-column:3!important;grid-row:1!important;justify-self:end!important;margin-left:0!important; }
-      .protlys-app .brand-link .logo { height:50px!important; }
     }
   `}</style>
 
