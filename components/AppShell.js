@@ -383,13 +383,13 @@ export default function AppShell({ children }) {
         <ThemeToggle />
         <Link className="brand-link" href="/" aria-label="Protlys Hub home"><img className="logo" src={darkTheme ? "/protlys-logo-dark.png" : logoSrc} alt="Protlys" width="2000" height="973" /></Link>
         <div className="header-actions">
-          {!overlayOpen && <DotClient />}
           <button type="button" className="menu-header-button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="protlys-hub-menu" onClick={()=>setMenuOpen(true)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
       </div>
     ) : null}
+    {!chatMode && !overlayOpen && <DotClient />}
     {menuOpen && !chatMode ? (
       <div className="hub-menu-overlay" onClick={()=>setMenuOpen(false)}>
         <aside id="protlys-hub-menu" className="hub-menu-drawer" role="dialog" aria-modal="true" aria-label="Protlys Hub menu" onClick={e=>e.stopPropagation()}>
