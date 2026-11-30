@@ -326,6 +326,11 @@ export default function AppShell({ children }) {
     .protlys-app .app-header > .brand-link {
       grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
     }
+    .protlys-app .app-header > .protlys-prot-launch {
+      grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+      width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+      margin:0!important;box-sizing:border-box!important;position:relative!important;
+    }
     .protlys-app .app-header > .menu-header-button {
       grid-column:4!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
       display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
