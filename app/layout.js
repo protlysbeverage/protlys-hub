@@ -72,7 +72,11 @@ export default function RootLayout({ children }) {
             const saved = localStorage.getItem('protlys-theme');
             const dark = saved === 'dark';
             root.dataset.theme = dark ? 'dark' : 'light';
-            root.style.backgroundColor = dark ? '#0D0F0E' : '#F7F8F6';
+            const background = dark ? '#0D0F0E' : '#F7F8F6';
+            root.style.backgroundColor = background;
+            const prepaint = document.createElement('style');
+            prepaint.textContent = 'html,body{background:'+background+'!important}';
+            document.head.appendChild(prepaint);
             root.style.colorScheme = dark ? 'dark' : 'light';
             root.classList.toggle('protlys-dark', dark);
             window.__PROTLYS_BUILD_ID__ = '${BUILD_ID}';
