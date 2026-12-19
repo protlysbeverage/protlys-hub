@@ -1,21 +1,21 @@
 html.protlys-dark,
 html.protlys-dark body {
-  background:#111713!important;
+  background:#0D0F0E!important;
 }
 
 html.protlys-dark .protlys-app {
-  --ink:#F2F6F2;
-  --ink-70:rgba(242,246,242,.72);
-  --ink-45:rgba(242,246,242,.48);
-  --ink-20:rgba(242,246,242,.14);
-  --paper:#111713;
-  --white:#171D19;
-  --green:#55C97D;
-  --green-dark:#76D89A;
-  --green-soft:#193A27;
+  --ink:#F7F8F6;
+  --ink-70:rgba(247,248,246,.72);
+  --ink-45:rgba(154,161,154,.72);
+  --ink-20:rgba(41,45,41,1);
+  --paper:#0D0F0E;
+  --white:#151815;
+  --green:#6BCB45;
+  --green-dark:#6BCB45;
+  --green-soft:color-mix(in srgb,#6BCB45 16%,#151815);
   --blue-soft:#202C45;
   --berry-soft:#43242D;
-  --drink-soft:#193A2B;
+  --drink-soft:color-mix(in srgb,#6BCB45 16%,#151815);
   --line:rgba(242,246,242,.13);
   color:var(--ink)!important;
   background:var(--paper)!important;
@@ -48,7 +48,7 @@ html.protlys-dark .protlys-app .post-menu,
 html.protlys-dark .protlys-app .movement-setting-card,
 html.protlys-dark .protlys-app .your-hub-card,
 html.protlys-dark .protlys-app .profile-card {
-  background:#171D19!important;
+  background:#151815!important;
   color:var(--ink)!important;
   border-color:var(--line)!important;
 }
@@ -67,28 +67,28 @@ html.protlys-dark .protlys-app [style*="background-color:#fff"],
 html.protlys-dark .protlys-app [style*="background-color: #fff"],
 html.protlys-dark .protlys-app [style*="background-color:white"],
 html.protlys-dark .protlys-app [style*="background-color: white"] {
-  background:#171D19!important;
+  background:#151815!important;
   color:var(--ink)!important;
   border-color:var(--line)!important;
 }
 
-html.protlys-dark .protlys-app .section-dark { background:#0B0F0D!important; }
+html.protlys-dark .protlys-app .section-dark { background:#0D0F0E!important; }
 html.protlys-dark .protlys-app .section,
 html.protlys-dark .protlys-app .list-row,
 html.protlys-dark .protlys-app .learn-card { border-color:var(--line)!important; }
-html.protlys-dark .protlys-app .feed-card-body img { background:#111713!important; }
+html.protlys-dark .protlys-app .feed-card-body img { background:#0D0F0E!important; }
 html.protlys-dark .protlys-app .post-menu button:hover,
-html.protlys-dark .protlys-app .post-more-btn:hover { background:#202822!important; }
+html.protlys-dark .protlys-app .post-more-btn:hover { background:#292D29!important; }
 html.protlys-dark .protlys-app .sidebar-nav .nav-btn:hover,
 html.protlys-dark .protlys-app .sidebar-nav .nav-btn.active { background:var(--green-soft)!important;color:var(--green-dark)!important; }
 html.protlys-dark .protlys-app .btn-secondary { border-color:var(--ink)!important;color:var(--ink)!important; }
 html.protlys-dark .protlys-app .tag-next { border-color:var(--ink)!important;color:var(--ink)!important; }
 html.protlys-dark .protlys-app input,
 html.protlys-dark .protlys-app textarea,
-html.protlys-dark .protlys-app select { background:#171D19!important;color:var(--ink)!important;border-color:var(--line)!important; }
+html.protlys-dark .protlys-app select { background:#151815!important;color:var(--ink)!important;border-color:var(--line)!important; }
 
 html.protlys-dark .protlys-app .pill-opt:not(.active):not([aria-pressed='true']) {
-  background:#171D19!important;
+  background:#151815!important;
   color:var(--ink-70)!important;
   border-color:var(--line)!important;
 }
@@ -97,7 +97,7 @@ html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] {
   background:var(--green)!important;
   color:#08110C!important;
   border-color:var(--green)!important;
-  box-shadow:0 0 0 1px rgba(85,201,125,.22),0 4px 14px rgba(85,201,125,.16)!important;
+  box-shadow:0 0 0 1px rgba(107,203,69,.22),0 4px 14px rgba(107,203,69,.16)!important;
 }
 html.protlys-dark .protlys-app .pill-opt.active small,
 html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] small { color:#08110C!important;opacity:.72!important; }
@@ -105,18 +105,18 @@ html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] small { color:#081
 html.protlys-dark .protlys-app button[style*="background:'white'"],
 html.protlys-dark .protlys-app button[style*="background: 'white'"],
 html.protlys-dark .protlys-app button[style*="background: rgb(255, 255, 255)"] {
-  background:#171D19!important;
+  background:#151815!important;
   color:var(--ink-70)!important;
   border-color:var(--line)!important;
 }
 
 html.protlys-dark .protlys-app .app-header { box-shadow:none!important; }
-html.protlys-dark .protlys-app .bottom-nav { background:#171D19!important;border-color:var(--line)!important; }
+html.protlys-dark .protlys-app .bottom-nav { background:#151815!important;border-color:var(--line)!important; }
 html.protlys-dark .protlys-app .bottom-nav a,
 html.protlys-dark .protlys-app .bottom-nav button { color:var(--ink-45)!important; }
 html.protlys-dark .protlys-app .bottom-nav a.active,
 html.protlys-dark .protlys-app .bottom-nav button.active { color:var(--green)!important; }
-html.protlys-dark .protlys-app .screen { scrollbar-color:#3A493F #111713; }
+html.protlys-dark .protlys-app .screen { scrollbar-color:#292D29 #0D0F0E; }
 
 /* Protlys logo: the logo artwork stays unchanged; only its white canvas is removed in the asset. */
 html.protlys-dark .protlys-app .brand-link img,
@@ -155,7 +155,7 @@ html.protlys-dark .protlys-app .sidebar-brand img {
 .theme-toggle-icon { width:20px;height:20px;display:flex;align-items:center;justify-content:center; }
 .theme-toggle svg { width:20px;height:20px;display:block; }
 .theme-toggle.is-light { background:#FFFFFF;color:#0F2A4A;border-color:#0F2A4A; }
-.theme-toggle.is-dark { background:#171D19;color:#55C97D;border-color:#55C97D;box-shadow:0 2px 12px rgba(0,0,0,.28); }
+.theme-toggle.is-dark { background:#151815;color:#6BCB45;border-color:#6BCB45;box-shadow:0 2px 12px rgba(0,0,0,.28); }
 
 @media (min-width:900px) {
   html.protlys-dark .protlys-app { background:#090C0A!important; }
