@@ -431,10 +431,10 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
   }, []);
 
   useEffect(() => {
-    if (!initialLoading || feedPosts.length) { setSlowLoading(false); return; }
+    if (!refreshing) { setSlowLoading(false); return; }
     const timer = window.setTimeout(() => setSlowLoading(true), 8000);
     return () => window.clearTimeout(timer);
-  }, [initialLoading, feedPosts.length]);
+  }, [refreshing]);
 
   useEffect(() => {
     let showTimer;
@@ -558,11 +558,11 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     <RelaxationContextCard />
 
     {isOffline && <div style={{marginBottom:12}}><ProtlysLoader variant="offline" onRetry={refreshFeed}/></div>}
-    {slowLoading && !feedPosts.length && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection</div>}
+    {slowLoading && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection{feedPosts.length?' · Showing your saved feed.':''}</div>}
     {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#6BCB45',color:'#111',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
 
     {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10,display:'flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Refreshing your feed"/>Refreshing your feed…</p>}
-    {!feedPosts.length && initialLoading && showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
+    {showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
     {feedPosts?.length ? feedPosts.map(post => {
       const isLiked = liked.has(post.id);
       const likeCount = post.like_count || 0;
