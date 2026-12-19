@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 const ShareCardSheet = dynamic(() => import('@/components/ShareCardSheet'), { ssr: false });
 import { ShareIconButton } from '@/components/ShareIcon';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -535,11 +536,8 @@ export default function MovementActivity({ days = [], compact = false, title = '
             <button type="button" onClick={() => canGoNext && setCalendarMonth(shiftMonth(calendarMonth, 1))} disabled={!canGoNext} aria-label="Next month" style={{width:44,height:44,minWidth:44,minHeight:44,border:'1px solid var(--line)',borderRadius:'50%',background:'var(--surface)',color:'var(--ink-70)',opacity:canGoNext?1:.35,cursor:canGoNext?'pointer':'default'}}>›</button>
           </div>
           
-          {(historyError || monthError || monthLoading) && <div style={{fontSize:10.5,color:historyError||monthError?'var(--ink-70)':'var(--ink-45)',marginBottom:8,textAlign:'center'}}>{historyError || monthError || 'Loading movement…'}{(historyError || monthError) && <button type="button" onClick={() => { if (historyError) { setHistoryReady(false); setHistoryError(''); } else { setMonthRetry(v => v + 1); } }} style={{marginLeft:6,minHeight:32,padding:'0 10px',border:'1px solid var(--line)',borderRadius:999,background:'var(--surface)',color:'var(--ink)',fontSize:10,fontWeight:800}}>Retry</button>}</div>}
-          {monthLoading && <div aria-label="Loading month" style={{display:'grid',gridTemplateColumns:'repeat(7,minmax(0,1fr))',gap:5,marginBottom:8}}>
-            {Array.from({length:14},(_,i)=><span key={i} style={{height:12,borderRadius:6,background:'var(--line)',opacity:i%2?.45:.7,animation:'activepulse 1.2s ease-in-out infinite'}} />)}
-          </div>}
-          <div className="movement-calendar-grid" style={{opacity:monthLoading?.45:1,transition:'opacity 120ms ease'}}>
+          {(historyError || monthError || monthLoading) && <div style={{fontSize:10.5,color:historyError||monthError?'var(--ink-70)':'var(--ink-45)',marginBottom:8,textAlign:'center'}}>{historyError || monthError || <span style={{display:'inline-flex',alignItems:'center',gap:5}}><ProtlysLoader variant="inline" label="Loading movement"/>Loading movement…</span>}{(historyError || monthError) && <button type="button" onClick={() => { if (historyError) { setHistoryReady(false); setHistoryError(''); } else { setMonthRetry(v => v + 1); } }} style={{marginLeft:6,minHeight:32,padding:'0 10px',border:'1px solid var(--line)',borderRadius:999,background:'var(--surface)',color:'var(--ink)',fontSize:10,fontWeight:800}}>Retry</button>}</div>}
+          <div className="movement-calendar-grid" style={{opacity:monthLoading ? .45 : 1,transition:'opacity 120ms ease'}}>
             {['S','M','T','W','T','F','S'].map((d, i) => <div key={`${d}-${i}`} style={{textAlign:'center',fontSize:9,color:'var(--ink-45)',fontWeight:800,paddingBottom:2,minHeight:16}}>{d}</div>)}
             {calendar.map((d, i) => {
               if (!d) return <div className="movement-calendar-day empty" key={`blank-${i}`} />;

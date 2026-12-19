@@ -2,6 +2,7 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 const cache=new Map();
 const localDate=()=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const firstName=name=>String(name||'Member').trim().split(/\s+/)[0]||'Member';
@@ -18,13 +19,7 @@ const formatSteps = (value, { compact = true } = {}) => {
 };
 
 function GraphSkeleton(){
-  return <div className="profile-chart profile-chart-skeleton" aria-hidden="true">
-    <div className="profile-chart-head"><span>Last 7 days</span></div>
-    <div className="profile-plot">
-      <div className="profile-bars">{Array.from({length:7},(_,i)=><div className="profile-bar-wrap" key={i}><span className="profile-value-label"> </span><span className="profile-bar-skel" style={{height:[34,58,43,76,50,67,40][i]}}/></div>)}</div>
-    </div>
-    <div className="profile-day-labels">{Array.from({length:7},(_,i)=><div className="profile-day" key={i}><span> </span><span> </span></div>)}</div>
-  </div>;
+  return <div className="profile-chart" role="status" aria-label="Loading movement chart" style={{minHeight:150,display:'grid',placeItems:'center'}}><ProtlysLoader variant="inline" label="Loading movement chart"/></div>;
 }
 
 function StepsGraph({profile}){

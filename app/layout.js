@@ -70,8 +70,13 @@ export default function RootLayout({ children }) {
           try {
             const root = document.documentElement;
             const saved = localStorage.getItem('protlys-theme');
-            const dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            const dark = saved === 'dark';
             root.dataset.theme = dark ? 'dark' : 'light';
+            const background = dark ? '#0D0F0E' : '#F7F8F6';
+            root.style.backgroundColor = background;
+            const prepaint = document.createElement('style');
+            prepaint.textContent = 'html,body{background:'+background+'!important}';
+            document.head.appendChild(prepaint);
             root.style.colorScheme = dark ? 'dark' : 'light';
             root.classList.toggle('protlys-dark', dark);
             window.__PROTLYS_BUILD_ID__ = '${BUILD_ID}';
@@ -102,8 +107,8 @@ export default function RootLayout({ children }) {
                   const panel = document.createElement('div');
                   panel.id = 'protlys-runtime-retry';
                   panel.setAttribute('role', 'alert');
-                  panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#F7F8F6;color:#111;font:14px Arial,sans-serif';
-                  panel.innerHTML = '<div style="width:min(100%,360px);padding:26px;border:1px solid #e5e8e2;border-radius:18px;background:#fff;text-align:center"><img src="/protlys-logo-exact.png" alt="Protlys" style="width:110px;height:auto;margin-bottom:14px"><h1 style="font-size:20px;margin:0 0 8px">Something went wrong</h1><p style="color:#62685f;line-height:1.5">The app hit an unexpected error. Your saved data has not been cleared.</p><button id="protlys-runtime-retry-button" style="border:0;border-radius:999px;padding:11px 20px;background:#6BCB45;color:#111;font-weight:800">Retry</button></div>';
+                  panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:var(--protlys-bg,#F7F8F6);color:var(--protlys-text,#111);font:14px Arial,sans-serif';
+                  panel.innerHTML = '<div style="width:min(100%,360px);padding:26px;border:1px solid var(--protlys-border,#D9DDD8);border-radius:18px;background:var(--protlys-surface,#fff);text-align:center"><img src="/protlys-logo-exact.png" alt="Protlys" style="width:110px;height:auto;margin-bottom:14px"><h1 style="font-size:20px;margin:0 0 8px">Something went wrong</h1><p style="color:var(--protlys-muted,#6F756F);line-height:1.5">The app hit an unexpected error. Your saved data has not been cleared.</p><button id="protlys-runtime-retry-button" style="border:0;border-radius:999px;padding:11px 20px;background:#6BCB45;color:#111;font-weight:800">Retry</button></div>';
                   document.body.appendChild(panel);
                   panel.querySelector('#protlys-runtime-retry-button').addEventListener('click', () => window.location.reload());
                 }

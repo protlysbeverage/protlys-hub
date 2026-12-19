@@ -341,7 +341,7 @@ export default function AppShell({ children }) {
       flex:none!important;box-sizing:border-box!important;
     }
     @media (min-width:900px) {
-      .protlys-app { min-height:100vh!important;background:#E4E3D6!important;display:flex!important;justify-content:center!important;align-items:flex-start!important;padding:28px!important; }
+      .protlys-app { min-height:100vh!important;background:var(--protlys-bg)!important;display:flex!important;justify-content:center!important;align-items:flex-start!important;padding:28px!important; }
       .protlys-app .app-shell { width:min(1180px,100%)!important;max-width:none!important;min-height:calc(100vh - 56px)!important;height:auto!important;border-radius:28px!important;overflow:hidden!important;box-shadow:0 30px 70px -28px rgba(15,42,74,.35)!important;background:var(--paper)!important;display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important; }
       .protlys-app .desktop-sidebar { grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;padding:24px 14px;background:#fff;border-right:1px solid var(--line); }
       .protlys-app .sidebar-brand { display:flex;justify-content:center;align-items:center;padding:2px 12px 28px;border-bottom:1px solid var(--line); }

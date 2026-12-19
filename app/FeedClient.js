@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 import NativeStepTrackerBootstrap from '@/components/NativeStepTrackerBootstrap';
 import { Message, MessageAvatar, MessageContent, MessageHeader, MessageFooter } from '@/components/ui/message';
 import { Bubble, BubbleContent } from '@/components/ui/bubble';
@@ -20,7 +21,6 @@ import {
 } from './feed-actions';
 
 const PostShareSheet = dynamic(() => import('@/components/PostShareSheet'), { ssr: false });
-const ProtlysLoader = dynamic(() => import('@/app/calculator/ProtlysLoader').then(module => module.ProtlysLoader), { ssr: false });
 
 const POST_TYPES = [
   { value: 'progress', label: 'Progress', icon: 'chart-bar' },
@@ -107,10 +107,10 @@ function postTypeLabel(value) {
 function postPlaceholder(value) {
   const placeholders = {
     progress: 'Share your progress with the community…',
-    run: 'Log your run or walk…',
-    workout: 'What workout did you do?',
-    milestone: 'Share a milestone…',
-    general: 'Write a post…',
+    run: 'How was your run?',
+    workout: 'What did you train? e.g. Leg day',
+    milestone: 'Milestone title, e.g. 100,000 steps',
+    general: "What's on your mind?",
   };
   return placeholders[value] || placeholders.general;
 }
@@ -228,7 +228,7 @@ function CommentsPanel({ postId, initialCount, onCommented, currentUserId, onMod
     if (result?.error) { setError(result.error); await loadComments(); }
   }
 
-  if (comments === null) return <div className="profile-comments" style={{ marginTop:10 }}><button type="button" onClick={loadComments} disabled={loading} style={{ border:0,background:'transparent',padding:0,color:'var(--ink-45)',fontSize:12,fontWeight:700,cursor:'pointer' }}>{loading?'Loading…':`${initialCount||0} ${initialCount===1?'comment':'comments'}`}</button>{error&&<div style={{color:'#B3261E',fontSize:12,marginTop:8}}>{error}</div>}<CommentInput postId={postId} onDone={async()=>{await loadComments();onCommented?.();}} /></div>;
+  if (comments === null) return <div className="profile-comments" style={{ marginTop:10 }}><button type="button" onClick={loadComments} disabled={loading} style={{ border:0,background:'transparent',padding:0,color:'var(--ink-45)',fontSize:12,fontWeight:700,cursor:'pointer' }}>{loading?<ProtlysLoader variant="inline" label="Loading comments"/>:`${initialCount||0} ${initialCount===1?'comment':'comments'}`}</button>{error&&<div style={{color:'#B3261E',fontSize:12,marginTop:8}}>{error}</div>}<CommentInput postId={postId} onDone={async()=>{await loadComments();onCommented?.();}} /></div>;
 
   const roots = comments.filter(comment => !comment.parent_comment_id);
   const replies = comments.filter(comment => comment.parent_comment_id);
@@ -276,45 +276,90 @@ function EditPost({ post, onDone, onCancel, onToast }) {
 }
 
 function ComposePost({ profile, onPosted }) {
-  const bodyRef = useRef(null); const fileRef = useRef(null);
-  const [postType, setPostType] = useState('progress'); const [preview, setPreview] = useState(null); const [imageData, setImageData] = useState(null);
-  const [stats, setStats] = useState({ steps: '', distance: '', duration: '' }); const [loading, setLoading] = useState(false); const [error, setError] = useState(''); const [showStats, setShowStats] = useState(false);
-  function handleFile(e) { const file = e.target.files?.[0]; if (!file) return; if (!file.type.startsWith('image/')) { setError('Please choose an image file.'); return; } setError(''); setPreview(URL.createObjectURL(file)); prepareImage(file).then(setImageData).catch(() => setError('Could not prepare that photo.')); }
+  const fileRef = useRef(null);
+  const [postType, setPostType] = useState(() => {
+    if (typeof window === 'undefined') return 'progress';
+    const saved = window.localStorage.getItem('protlys-last-post-type');
+    return POST_TYPES.some(type => type.value === saved) ? saved : 'progress';
+  });
+  const [preview, setPreview] = useState(null); const [imageData, setImageData] = useState(null);
+  const [stats, setStats] = useState({ steps: '', distance: '', duration: '' });
+  const [loading, setLoading] = useState(false); const [error, setError] = useState('');
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const isMetricsType = postType === 'progress' || postType === 'run';
+  const hasTitle = postType === 'workout' || postType === 'milestone';
+  const bodyText = () => body.trim();
+  const hasStats = isMetricsType && Object.values(stats).some(value => String(value).trim());
+  const canPost = Boolean(bodyText() || title.trim() || hasStats || imageData);
+  function chooseType(value) {
+    setPostType(value);
+    try { window.localStorage.setItem('protlys-last-post-type', value); } catch {}
+    setError('');
+  }
+  function handleFile(e) {
+    const file = e.target.files?.[0]; if (!file) return;
+    if (!file.type.startsWith('image/')) { setError('Please choose an image file.'); return; }
+    setError(''); setPreview(URL.createObjectURL(file));
+    prepareImage(file).then(setImageData).catch(() => setError('Could not prepare that photo.'));
+  }
   const handleStatChange = useCallback(key => e => setStats(current => ({ ...current, [key]: e.target.value })), []);
   async function handlePost() {
+    if (!canPost || loading) return;
     if (!navigator.onLine) { setError('You are offline. Reconnect to publish your post.'); return; }
-    const body = bodyRef.current?.value ?? ''; if (!body.trim() && !imageData) { setError('Add a caption or photo before posting.'); return; }
+    const body = [title.trim(), bodyText()].filter(Boolean).join('\n\n');
+    if (!body && !imageData && !hasStats) { setError('Add something before posting.'); return; }
     setLoading(true); setError('');
-    const statsData = (stats.steps || stats.distance || stats.duration) ? { steps: stats.steps || null, distance: stats.distance || null, duration: stats.duration || null } : null;
-    const result = await createFeedPostAction({ body, postType, stats: statsData, imageBase64: imageData?.base64 || null, imageName: imageData?.name || null, imageType: imageData?.type || null });
-    setLoading(false); if (result?.error) { setError(result.error); return; }
-    if (bodyRef.current) bodyRef.current.value = ''; if (preview) URL.revokeObjectURL(preview); setPreview(null); setImageData(null); setStats({ steps: '', distance: '', duration: '' }); setShowStats(false); if (fileRef.current) fileRef.current.value = ''; onPosted(result?.warning);
+    try {
+      const statsData = isMetricsType && hasStats ? { steps: stats.steps || null, distance: stats.distance || null, duration: stats.duration || null } : null;
+      const result = await createFeedPostAction({ body, postType, stats: statsData, imageBase64: imageData?.base64 || null, imageName: imageData?.name || null, imageType: imageData?.type || null });
+      if (result?.error) { setError(result.error); return; }
+      setBody('');
+      if (preview) URL.revokeObjectURL(preview);
+      setPreview(null); setImageData(null); setStats({ steps: '', distance: '', duration: '' }); setTitle('');
+      if (fileRef.current) fileRef.current.value = '';
+      onPosted(result?.warning);
+    } catch { setError('Could not publish your post. Check your connection and try again.'); }
+    finally { setLoading(false); }
   }
-  return <div className="feed-composer" style={{ background: '#fff', borderRadius: 20, padding: 10, marginBottom: 16, border: '1.5px solid var(--line)', boxShadow: '0 2px 8px rgba(15,42,74,.04)' }}>
+  return <div className="feed-composer" style={{ background: 'var(--white)', borderRadius: 20, padding: 10, marginBottom: 16, border: '1.5px solid var(--line)', boxShadow: '0 2px 8px rgba(15,42,74,.04)' }}>
     <style>{`
       .protlys-app .feed-post-type-selector{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;width:100%!important;margin:0 0 10px!important;padding:0!important;overflow:hidden!important;}
-      .protlys-app .feed-post-type-selector button{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;padding:4px 2px!important;border-radius:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:9px!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;overflow-wrap:normal!important;text-overflow:ellipsis!important;}
+      .protlys-app .feed-post-type-selector button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:58px!important;min-height:58px!important;padding:4px 2px!important;border-radius:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:9px!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;}
       .protlys-app .feed-post-type-selector button svg{width:20px!important;height:20px!important;flex:0 0 20px!important;}
       .protlys-app .feed-post-type-selector button span{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-      .protlys-app .feed-post-type-selector button[aria-pressed="true"]{background:#2F9E55!important;border:1px solid #2F9E55!important;color:#fff!important;}
-      .protlys-app .feed-post-type-selector button[aria-pressed="false"]{background:#F7F8F6!important;border:1px solid #E3E8E4!important;color:#111!important;}
+      .protlys-app .feed-post-type-selector button[aria-pressed="true"]{background:var(--protlys-green)!important;border:1px solid var(--protlys-green)!important;color:#111!important;}
+      .protlys-app .feed-post-type-selector button[aria-pressed="false"]{background:var(--protlys-surface)!important;border:1px solid var(--protlys-border)!important;color:var(--protlys-text)!important;}
+      .protlys-app .feed-metric-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px;}
+      .protlys-app .feed-metric-tile{min-width:0;padding:10px 8px;border:1px solid var(--protlys-border);border-radius:13px;background:var(--protlys-surface);}
+      .protlys-app .feed-metric-tile label{display:block;font-size:10px;font-weight:800;color:var(--protlys-muted);margin-bottom:5px;}
+      .protlys-app .feed-metric-tile input{width:100%;min-width:0;border:0;background:transparent;color:var(--protlys-text);font-size:19px;font-weight:800;padding:0;outline:none;}
+      .protlys-app .feed-metric-tile small{display:block;font-size:9px;color:var(--protlys-muted);margin-top:2px;}
+      .protlys-app .feed-title-input{width:100%;margin-bottom:10px;padding:12px;border:1px solid var(--protlys-border);border-radius:12px;background:var(--protlys-surface);color:var(--protlys-text);font-size:14px;font-weight:700;}
+      @media(max-width:360px){.protlys-app .feed-metric-tiles{gap:5px}.protlys-app .feed-metric-tile{padding:9px 6px}.protlys-app .feed-metric-tile input{font-size:17px}}
     `}</style>
-    <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}><Avatar name={profile?.display_name} url={profile?.avatar_url} /><textarea ref={bodyRef} placeholder={postPlaceholder(postType)} style={{ flex: 1, border: 'none', outline: 'none', fontSize: 14, lineHeight: 1.5, fontFamily: 'inherit', resize: 'vertical', minHeight: 72, whiteSpace: 'pre-wrap', color: 'var(--ink)', background: 'transparent' }} /></div>
-    
-    {preview && <div style={{ position: 'relative', marginBottom: 12 }}><img src={preview} alt="Selected photo" style={{ width: '100%', borderRadius: 12, maxHeight: 280, objectFit: 'cover' }} /><button onClick={() => { URL.revokeObjectURL(preview); setPreview(null); setImageData(null); if (fileRef.current) fileRef.current.value = ''; }} aria-label="Remove photo" style={{ position: 'absolute', top: 8, right: 8, width: 32, height: 32, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,.65)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Icon name="x" size={16} /></button></div>}
-    {showStats && <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 12 }}>{[['steps', 'Steps'], ['distance', 'Distance (km)'], ['duration', 'Duration']].map(([key, label]) => <div key={key}><label style={{ fontSize: 10, fontWeight: 800, color: 'var(--ink-45)', display: 'block', marginBottom: 3 }}>{label.toUpperCase()}</label><input className="field-input" type="text" value={stats[key]} onChange={handleStatChange(key)} style={{ padding: '8px 10px', fontSize: 13 }} placeholder="—" /></div>)}</div>}
-    {error && <div style={{ fontSize: 13, color: '#B3261E', marginBottom: 10 }}>{error}</div>}
-    <div className="feed-post-type-selector" role="group" aria-label="Post type" style={{marginBottom:10}}>
-      {POST_TYPES.map(type=><button type="button" key={type.value} onClick={()=>setPostType(type.value)} aria-pressed={postType===type.value} style={{minWidth:0,minHeight:40,padding:'10px 16px',border:postType===type.value?'1.5px solid #4F9F35':'1.5px solid var(--line)',borderRadius:999,background:postType===type.value?'#6BCB45':'#fff',color:postType===type.value?'#111':'var(--ink-70)',fontSize:14,fontWeight:800,whiteSpace:'normal',lineHeight:1.15,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:5,cursor:'pointer'}}><Icon name={type.icon} size={13}/><span>{type.label}</span></button>)}
+    <div className="feed-post-type-selector" role="group" aria-label="Post type">
+      {POST_TYPES.map(type=><button type="button" key={type.value} onClick={()=>chooseType(type.value)} aria-pressed={postType===type.value}><Icon name={type.icon} size={13}/><span>{type.label}</span></button>)}
     </div>
-    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,minWidth:0}}>
-      <div style={{display:'flex',alignItems:'center',gap:2,minWidth:0}}>
-        <button type="button" onClick={()=>fileRef.current?.click()} aria-label="Add photo" title="Add photo" style={{width:44,height:44,border:0,background:'transparent',borderRadius:11,color:'var(--ink-70)',display:'grid',placeItems:'center',cursor:'pointer',flexShrink:0}}><Icon name="image" size={19}/></button>
-        <button type="button" onClick={()=>setShowStats(value=>!value)} aria-label="Add activity" title="Add activity" aria-pressed={showStats} style={{width:44,height:44,border:0,background:showStats?'var(--green-soft)':'transparent',borderRadius:11,color:showStats?'var(--green-dark)':'var(--ink-70)',display:'grid',placeItems:'center',cursor:'pointer',flexShrink:0}}><Icon name="chart" size={19}/></button>
-      </div>
-      <button className="btn-primary" onClick={handlePost} disabled={loading} style={{width:'auto',minHeight:44,padding:'0 16px',marginTop:0,flexShrink:0}}>{loading?'Posting…':'Post'}</button>
+    {isMetricsType && <div className="feed-metric-tiles">
+      {[
+        ['steps','Steps','steps'],
+        ['distance','Distance','km'],
+        ['duration','Duration','min'],
+      ].map(([key,label,unit])=><div className="feed-metric-tile" key={key}>
+        <label htmlFor={'feed-'+key}>{label}</label>
+        <input id={'feed-'+key} type="number" inputMode="decimal" min="0" value={stats[key]} onChange={handleStatChange(key)} aria-label={label+' ('+unit+')'} />
+        <small>{unit}</small>
+      </div>)}
+    </div>}
+    {hasTitle ? <input className="feed-title-input" value={title} onChange={e=>setTitle(e.target.value)} placeholder={postPlaceholder(postType)} aria-label={postType==='workout'?'Workout title':'Milestone title'} /> : <div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}><Avatar name={profile?.display_name} url={profile?.avatar_url} /><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder={postPlaceholder(postType)} aria-label="Post text" style={{flex:1,minWidth:0,border:'none',outline:'none',fontSize:14,lineHeight:1.5,fontFamily:'inherit',resize:'vertical',minHeight:76,whiteSpace:'pre-wrap',color:'var(--ink)',background:'transparent'}} /></div>}
+    {preview && <div style={{position:'relative',marginBottom:12}}><img src={preview} alt="Selected photo" style={{width:'100%',borderRadius:12,maxHeight:280,objectFit:'cover'}} /><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);setImageData(null);if(fileRef.current)fileRef.current.value='';}} aria-label="Remove photo" style={{position:'absolute',top:8,right:8,width:32,height:32,borderRadius:'50%',border:0,background:'rgba(0,0,0,.65)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}><Icon name="x" size={16}/></button></div>}
+    {error && <div role="alert" style={{fontSize:12,color:'#B3261E',marginBottom:10}}>{error}</div>}
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,minWidth:0,borderTop:'1px solid var(--line)',paddingTop:7}}>
+      <button type="button" onClick={()=>fileRef.current?.click()} aria-label="Add photo" title="Add photo" style={{minHeight:40,padding:'0 10px',border:'1px solid var(--line)',background:'transparent',borderRadius:10,color:'var(--ink-70)',display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7,cursor:'pointer',fontSize:12,fontWeight:700}}><Icon name="image" size={17}/><span>Add photo</span></button>
+      <button className="btn-primary" type="button" onClick={handlePost} disabled={!canPost||loading} style={{width:'auto',minHeight:44,padding:'0 18px',marginTop:0,flexShrink:0,opacity:!canPost?'.55':1}}>{loading?<><ProtlysLoader variant="button"/> </>:'Post'}</button>
     </div>
-    <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFile} />
+    <input ref={fileRef} type="file" accept="image/*" style={{display:'none'}} onChange={handleFile}/>
   </div>;
 }
 
@@ -345,6 +390,8 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
   const [feedProfile, setFeedProfile] = useState(profile || null);
   const [feedError, setFeedError] = useState(initialError || '');
   const [initialLoading, setInitialLoading] = useState(true);
+  const [showFeedLoader, setShowFeedLoader] = useState(false);
+  const [slowLoading, setSlowLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [offlineAt, setOfflineAt] = useState(null);
   const [isOffline, setIsOffline] = useState(false);
@@ -363,7 +410,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     try {
       const result = await getFeedPageAction();
       if (result?.error) {
-        if (feedPostsCountRef.current) setIsOffline(true);
+        if (feedPostsCountRef.current || !navigator.onLine) setIsOffline(true);
         setFeedError(result.error);
         return;
       }
@@ -375,13 +422,30 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
       setHasMore(Boolean(result.hasMore));
       setNextOffset(Number(result.nextOffset || 0));
     } catch (error) {
-      if (feedPostsCountRef.current) setIsOffline(true);
+      setIsOffline(true);
       setFeedError(error?.message || 'Could not refresh the feed. Check your connection and try again.');
     } finally {
       setRefreshing(false);
       setInitialLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!refreshing) { setSlowLoading(false); return; }
+    const timer = window.setTimeout(() => setSlowLoading(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [refreshing]);
+
+  useEffect(() => {
+    let showTimer;
+    let hideTimer;
+    if (initialLoading && !feedPosts.length) {
+      showTimer = window.setTimeout(() => setShowFeedLoader(true), 300);
+    } else if (showFeedLoader) {
+      hideTimer = window.setTimeout(() => setShowFeedLoader(false), 400);
+    }
+    return () => { window.clearTimeout(showTimer); window.clearTimeout(hideTimer); };
+  }, [initialLoading, feedPosts.length, showFeedLoader]);
 
   useEffect(() => {
     const onOffline = () => setIsOffline(true);
@@ -493,16 +557,12 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
 
     <RelaxationContextCard />
 
-    {isOffline && feedPosts.length > 0 && <div role="status" style={{padding:'8px 11px',marginBottom:12,borderRadius:10,background:'var(--green-soft)',color:'var(--green-dark)',fontSize:11,fontWeight:700}}>Offline · last updated {offlineAt ? new Date(offlineAt).toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'}) : 'previously'}</div>}
-    {feedError && !feedPosts.length && <div role="alert" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'12px 14px',marginBottom:14,border:'1px solid #E8B4B0',borderRadius:12,background:'#FFF7F6',color:'#8F241D',fontSize:13}}>
-      <span>We couldn't load the feed: {feedError}</span>
-      <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#8F241D',color:'#fff',fontWeight:800,cursor:'pointer'}}>Retry</button>
-    </div>}
+    {isOffline && <div style={{marginBottom:12}}><ProtlysLoader variant="offline" onRetry={refreshFeed}/></div>}
+    {slowLoading && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection{feedPosts.length?' · Showing your saved feed.':''}</div>}
+    {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'var(--protlys-green)',color:'var(--protlys-text)',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
 
-    {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10}}>Refreshing your feed…</p>}
-    {!feedPosts.length && initialLoading && <div aria-busy="true" style={{padding:'24px 0',display:'grid',gap:12}}>
-      {[0,1,2].map(item => <div key={item} style={{height:150,borderRadius:16,background:'var(--card)',border:'1px solid var(--line)',opacity:.65}} />)}
-    </div>}
+    {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10,display:'flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Refreshing your feed"/>Refreshing your feed…</p>}
+    {showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
     {feedPosts?.length ? feedPosts.map(post => {
       const isLiked = liked.has(post.id);
       const likeCount = post.like_count || 0;
@@ -543,7 +603,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     }) : feedError || initialLoading ? null : <EmptyState />}
 
     {hasMore && <div ref={sentinelRef} aria-live="polite" style={{display:'flex',justifyContent:'center',padding:'12px 0 22px',minHeight:48}}>
-      {loadingMore ? <span className="subhead">Loading more posts…</span> : <button type="button" onClick={loadMore} className="btn-secondary" style={{width:'auto',marginTop:0,padding:'9px 16px'}}>Load more</button>}
+      {loadingMore ? <span className="subhead" style={{display:'inline-flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Loading more posts"/>Loading more posts…</span> : <button type="button" onClick={loadMore} className="btn-secondary" style={{width:'auto',marginTop:0,padding:'9px 16px'}}>Load more</button>}
     </div>}
 
     {toast && <div style={{ position: 'fixed', left: '50%', bottom: 84, transform: 'translateX(-50%)', zIndex: 100, background: 'var(--ink)', color: '#fff', borderRadius: 999, padding: '10px 16px', fontSize: 13, fontWeight: 700, boxShadow: '0 8px 24px rgba(0,0,0,.2)' }}>{toast}</div>}
