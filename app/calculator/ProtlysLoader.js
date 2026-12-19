@@ -43,7 +43,7 @@ const ProtlysLoaderInner = forwardRef(function ProtlysLoader({ variant = 'inline
       {onRetry ? <button type="button" onClick={onRetry}>Try again</button> : null}
     </div>
   );
-  return <span className={'protlys-loader-inline ' + className} role="status" aria-label={label}><Cup size={32} /></span>;
+  return <span className={'protlys-loader protlys-loader-inline ' + className} role="status" aria-label={label}><span className="protlys-loader-mascot"><Cup size={32} className="protlys-loader-svg" /></span></span>;
 });
 
 ProtlysLoaderInner.displayName = 'ProtlysLoader';
