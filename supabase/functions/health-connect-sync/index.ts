@@ -79,8 +79,12 @@ Deno.serve(async (req) => {
   if (!connection) return json({ error: "Tracking connection is not active" }, 401);
 
   const body = await req.json().catch(() => ({}));
-  const source = body?.source === "android_sensor" ? "android_sensor" : null;
-  if (!source) return json({ error: "Only phone sensor step sync is supported" }, 400);
+  const source = body?.source === "android_sensor"
+    ? "android_sensor"
+    : body?.source === "health_connect_fallback"
+      ? "health_connect_fallback"
+      : null;
+  if (!source) return json({ error: "Unsupported step source" }, 400);
   const days = Array.isArray(body?.days) ? body.days : [];
   if (days.length < 1 || days.length > 31) return json({ error: "Send between 1 and 31 days" }, 400);
 
@@ -124,12 +128,16 @@ Deno.serve(async (req) => {
     const incomingSteps = byDate.get(date) ?? 0;
     const stored = existingByDate.get(date);
     // Discard legacy Health Connect values when phone-sensor data takes over.
-    const existing = stored?.source === "health_connect" || stored?.is_flagged ? undefined : stored;
-    const keepIncoming = incomingSteps >= (existing?.steps ?? 0);
+    const existing = stored?.is_flagged
+      ? undefined
+      : source === "android_sensor"
+        ? (stored?.source === "health_connect" || stored?.source === "health_connect_fallback" ? undefined : stored)
+        : (stored?.source === "android_sensor" ? stored : stored);
+    const keepIncoming = !existing || incomingSteps >= (existing?.steps ?? 0);
     return {
       step_date: date,
       steps: Math.max(incomingSteps, existing?.steps ?? 0),
-      source: keepIncoming ? source : (existing?.source || "health_connect"),
+      source: keepIncoming ? source : (existing?.source || source),
     };
   });
 
