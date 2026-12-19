@@ -21,7 +21,7 @@ const Cup = memo(function Cup({ progress = null, size = 76, className = '' }) {
   );
 });
 
-const ProtlysLoaderInner = forwardRef(function ProtlysLoader({ variant = 'inline', label = 'Loading your Hub', status, progress = null, onRetry, className = '' }, ref) {
+const ProtlysLoaderInner = forwardRef(function ProtlysLoader({ variant = 'mascot', label = 'Loading your Hub', status, progress = null, onRetry, className = '' }, ref) {
   const [value, setValue] = useState(progress);
   const [statusIndex, setStatusIndex] = useState(0);
   useEffect(() => {
@@ -50,7 +50,8 @@ const ProtlysLoaderInner = forwardRef(function ProtlysLoader({ variant = 'inline
       {onRetry ? <button type="button" onClick={onRetry}>Try again</button> : null}
     </div>
   );
-  return <span className={'protlys-loader protlys-loader-inline ' + className} role="status" aria-label={label}><span className="protlys-loader-mascot"><Cup size={32} className="protlys-loader-svg" /></span></span>;
+  if (variant === 'inline') return <span className={'protlys-loader protlys-loader-inline ' + className} role="status" aria-label={label}><span className="protlys-loader-mascot"><Cup size={32} className="protlys-loader-svg" /></span></span>;
+  return <div className={'protlys-loader ' + className} aria-hidden="true"><div className="protlys-loader-mascot"><Cup size={130} className="protlys-loader-svg" /></div></div>;
 });
 
 ProtlysLoaderInner.displayName = 'ProtlysLoader';
