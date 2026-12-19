@@ -1,22 +1,22 @@
 html,body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:400;}
 button,input,textarea,select{font:inherit;font-family:inherit;}
   .protlys-app{
-    --ink:#0F2A4A;
-    --ink-70:rgba(15,42,74,.7);
-    --ink-45:rgba(15,42,74,.45);
-    --ink-20:rgba(15,42,74,.14);
-    --paper:#EEF4EF;
-    --white:#FFFFFF;
-    --green:#2E9E5B;
-    --green-dark:#1F7A45;
-    --green-soft:#E4F3EA;
+    --ink:var(--protlys-text);
+    --ink-70:var(--protlys-muted);
+    --ink-45:var(--protlys-muted);
+    --ink-20:color-mix(in srgb,var(--protlys-border) 55%,transparent);
+    --paper:var(--protlys-bg);
+    --white:var(--protlys-surface);
+    --green:#6BCB45;
+    --green-dark:#2E7D4F;
+    --green-soft:color-mix(in srgb,#6BCB45 15%,var(--protlys-surface));
     --blue:#3D6FE0;
     --blue-soft:#E9EFFD;
     --berry:#D9486A;
     --berry-soft:#FBE7EC;
     --drink:#3FBE86;
     --drink-soft:#E3F7ED;
-    --line:rgba(15,42,74,.12);
+    --line:var(--protlys-border);
     --radius:18px;
   }
   .protlys-app *{box-sizing:border-box;}
@@ -964,3 +964,31 @@ html.protlys-dark .protlys-fullscreen .challenge-preview{background:var(--fs-pre
 .protlys-app p {
   text-wrap:pretty;
 }
+
+
+/* Protlys global theme tokens: light is the explicit default, independent of OS appearance. */
+:root{--protlys-bg:#F7F8F6;--protlys-surface:#FFFFFF;--protlys-text:#111111;--protlys-border:#D9DDD8;--protlys-muted:#6F756F;--protlys-green:#6BCB45;--protlys-cup-green:#2E7D4F;color-scheme:light}
+html[data-theme="dark"]{--protlys-bg:#0D0F0E;--protlys-surface:#151815;--protlys-text:#F7F8F6;--protlys-border:#292D29;--protlys-muted:#9AA19A;color-scheme:dark}
+html,body{background:var(--protlys-bg)!important;color:var(--protlys-text)}
+body{min-height:100dvh}
+.protlys-loading-screen{min-height:100dvh;background:var(--protlys-bg)}
+.protlys-loader-full{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--protlys-bg);color:var(--protlys-text);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.protlys-loader-brand{display:flex;align-items:center;gap:8px;color:var(--protlys-text);font-weight:900;font-size:22px;letter-spacing:.13em}
+.protlys-loader-brand svg{display:block;flex:none}
+.protlys-loader-track{width:200px;max-width:72vw;height:4px;border-radius:999px;overflow:hidden;background:var(--protlys-border)}
+.protlys-loader-track>span{display:block;height:100%;border-radius:inherit;background:#6BCB45;transition:width .18s ease}
+.protlys-loader-track>span.is-looping{width:36%;animation:protlys-loader-progress 1.7s ease-in-out infinite}
+.protlys-loader-status{margin:0;color:var(--protlys-muted);font-size:12px;font-weight:600;letter-spacing:.01em}
+.protlys-loader-inline{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;vertical-align:middle}
+.protlys-loader-inline svg{display:block;width:32px;height:35px}
+.protlys-loader-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800}
+.protlys-loader-button svg{display:block}
+.protlys-loader-offline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px;text-align:center;color:var(--protlys-text)}
+.protlys-loader-offline span{font-size:12px;color:var(--protlys-muted)}
+.protlys-loader-offline button{margin-top:5px;border:0;border-radius:999px;padding:10px 18px;background:#6BCB45;color:#111;font-weight:800}
+.protlys-cup-liquid{transform-box:fill-box;transform-origin:center;animation:protlys-cup-fill 2.1s ease-in-out infinite alternate}
+.protlys-cup-wave{animation:protlys-cup-wave 1.2s linear infinite}
+@keyframes protlys-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+@keyframes protlys-cup-fill{from{transform:translateY(24px)}to{transform:translateY(-36px)}}
+@keyframes protlys-cup-wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-cup-liquid,.protlys-cup-wave{animation:none}.protlys-loader-track>span{transition:none}}
