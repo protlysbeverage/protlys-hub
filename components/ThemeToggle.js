@@ -20,6 +20,7 @@ export default function ThemeToggle() {
     const preferred = saved === 'dark' ? 'dark' : 'light';
     setDark(preferred === 'dark');
     applyTheme(preferred);
+    window.ProtlysNative?.setTheme?.(preferred);
 
 
   }, []);
@@ -29,6 +30,7 @@ export default function ThemeToggle() {
     setDark(next === 'dark');
     window.localStorage.setItem(STORAGE_KEY, next);
     applyTheme(next);
+    window.ProtlysNative?.setTheme?.(next);
   }
 
   return (
