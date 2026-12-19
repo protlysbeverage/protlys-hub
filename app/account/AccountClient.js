@@ -373,6 +373,7 @@ export default function AccountClient({ profile, greetingName, achievements = []
   ];
 
   return <>
+    <NativeStepTrackerBootstrap userId={profile?.id} />
     <div className="screen-pad">
       <span className="eyebrow">Dashboard</span>
       <h1 style={{fontSize:"clamp(20px, 5vw, 26px)",marginBottom:4,lineHeight:1.2,overflowWrap:"anywhere"}}>{greetingText}{greetingUsername ? ` ${greetingUsername}` : ""}</h1>
