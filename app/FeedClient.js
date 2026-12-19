@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 import NativeStepTrackerBootstrap from '@/components/NativeStepTrackerBootstrap';
 import { Message, MessageAvatar, MessageContent, MessageHeader, MessageFooter } from '@/components/ui/message';
 import { Bubble, BubbleContent } from '@/components/ui/bubble';
@@ -20,7 +21,6 @@ import {
 } from './feed-actions';
 
 const PostShareSheet = dynamic(() => import('@/components/PostShareSheet'), { ssr: false });
-const ProtlysLoader = dynamic(() => import('@/app/calculator/ProtlysLoader').then(module => module.ProtlysLoader), { ssr: false });
 
 const POST_TYPES = [
   { value: 'progress', label: 'Progress', icon: 'chart-bar' },
@@ -394,6 +394,8 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
   const [feedProfile, setFeedProfile] = useState(profile || null);
   const [feedError, setFeedError] = useState(initialError || '');
   const [initialLoading, setInitialLoading] = useState(true);
+  const [showFeedLoader, setShowFeedLoader] = useState(false);
+  const [slowLoading, setSlowLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [offlineAt, setOfflineAt] = useState(null);
   const [isOffline, setIsOffline] = useState(false);
@@ -431,6 +433,23 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
       setInitialLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!initialLoading || feedPosts.length) { setSlowLoading(false); return; }
+    const timer = window.setTimeout(() => setSlowLoading(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [initialLoading, feedPosts.length]);
+
+  useEffect(() => {
+    let showTimer;
+    let hideTimer;
+    if (initialLoading && !feedPosts.length) {
+      showTimer = window.setTimeout(() => setShowFeedLoader(true), 300);
+    } else if (showFeedLoader) {
+      hideTimer = window.setTimeout(() => setShowFeedLoader(false), 400);
+    }
+    return () => { window.clearTimeout(showTimer); window.clearTimeout(hideTimer); };
+  }, [initialLoading, feedPosts.length, showFeedLoader]);
 
   useEffect(() => {
     const onOffline = () => setIsOffline(true);
@@ -542,16 +561,12 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
 
     <RelaxationContextCard />
 
-    {isOffline && feedPosts.length > 0 && <div role="status" style={{padding:'8px 11px',marginBottom:12,borderRadius:10,background:'var(--green-soft)',color:'var(--green-dark)',fontSize:11,fontWeight:700}}>Offline · last updated {offlineAt ? new Date(offlineAt).toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'}) : 'previously'}</div>}
-    {feedError && !feedPosts.length && <div role="alert" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'12px 14px',marginBottom:14,border:'1px solid #E8B4B0',borderRadius:12,background:'#FFF7F6',color:'#8F241D',fontSize:13}}>
-      <span>We couldn't load the feed: {feedError}</span>
-      <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#8F241D',color:'#fff',fontWeight:800,cursor:'pointer'}}>Retry</button>
-    </div>}
+    {isOffline && <div style={{marginBottom:12}}><ProtlysLoader variant="offline" onRetry={refreshFeed}/></div>}
+    {slowLoading && !feedPosts.length && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection</div>}
+    {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#6BCB45',color:'#111',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
 
     {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10}}>Refreshing your feed…</p>}
-    {!feedPosts.length && initialLoading && <div aria-busy="true" style={{padding:'24px 0',display:'grid',gap:12}}>
-      {[0,1,2].map(item => <div key={item} style={{height:150,borderRadius:16,background:'var(--card)',border:'1px solid var(--line)',opacity:.65}} />)}
-    </div>}
+    {!feedPosts.length && initialLoading && showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
     {feedPosts?.length ? feedPosts.map(post => {
       const isLiked = liked.has(post.id);
       const likeCount = post.like_count || 0;
