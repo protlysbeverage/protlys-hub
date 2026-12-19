@@ -328,7 +328,7 @@ function ComposePost({ profile, onPosted }) {
       .protlys-app .feed-post-type-selector button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:58px!important;min-height:58px!important;padding:4px 2px!important;border-radius:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:9px!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;}
       .protlys-app .feed-post-type-selector button svg{width:20px!important;height:20px!important;flex:0 0 20px!important;}
       .protlys-app .feed-post-type-selector button span{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-      .protlys-app .feed-post-type-selector button[aria-pressed="true"]{background:#6BCB45!important;border:1px solid #6BCB45!important;color:#111!important;}
+      .protlys-app .feed-post-type-selector button[aria-pressed="true"]{background:var(--protlys-green)!important;border:1px solid var(--protlys-green)!important;color:#111!important;}
       .protlys-app .feed-post-type-selector button[aria-pressed="false"]{background:var(--protlys-surface)!important;border:1px solid var(--protlys-border)!important;color:var(--protlys-text)!important;}
       .protlys-app .feed-metric-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px;}
       .protlys-app .feed-metric-tile{min-width:0;padding:10px 8px;border:1px solid var(--protlys-border);border-radius:13px;background:var(--protlys-surface);}
@@ -559,7 +559,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
 
     {isOffline && <div style={{marginBottom:12}}><ProtlysLoader variant="offline" onRetry={refreshFeed}/></div>}
     {slowLoading && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection{feedPosts.length?' · Showing your saved feed.':''}</div>}
-    {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#6BCB45',color:'#111',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
+    {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'var(--protlys-green)',color:'var(--protlys-text)',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
 
     {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10,display:'flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Refreshing your feed"/>Refreshing your feed…</p>}
     {showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
