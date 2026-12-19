@@ -67,6 +67,17 @@ export default function ChallengesClient(props){
   },[cachedFallback]);
   const [tab,setTab]=useState('challenges'),[joined,setJoined]=useState(()=>new Set(joinedIds)),[counts,setCounts]=useState(()=>({...memberCounts}));
   const [lastMessages,setLastMessages]=useState(()=>({...groupLastMessages}));
+  useEffect(()=>{
+    if(!cacheKey||(!cachedFallback&&!initialChallenges.length&&!initialGroups.length))return;
+    try{
+      const base=cachedFallback?(cachedSnapshot||{}):{
+        challenges:initialChallenges,memberPreviews:initialMemberPreviews,progressByChallenge:initialProgressByChallenge,
+        challengeLeaderboards:initialChallengeLeaderboards,groups:initialGroups,groupMembers:initialGroupMembers,
+        unreadCounts:initialUnreadCounts,activeToday:initialActiveToday,foundingCount:initialFoundingCount
+      };
+      window.localStorage.setItem(cacheKey,JSON.stringify({...base,joinedIds:[...joined],memberCounts:counts,groupLastMessages:lastMessages,cachedAt:Date.now()}));
+    }catch{}
+  },[cacheKey,cachedFallback,cachedSnapshot,initialChallenges,initialGroups,initialMemberPreviews,initialProgressByChallenge,initialChallengeLeaderboards,initialGroupMembers,initialUnreadCounts,initialActiveToday,initialFoundingCount,joined,counts,lastMessages]);
   const [error,setError]=useState(''),[details,setDetails]=useState(null),[showCreate,setShowCreate]=useState(false),[creating,setCreating]=useState(false),[editing,setEditing]=useState(null),[saving,setSaving]=useState(false);
   const [groupView,setGroupView]=useState('list'),[groupDetails,setGroupDetails]=useState(null),[groupModal,setGroupModal]=useState(null),[groupName,setGroupName]=useState(''),[groupEmoji,setGroupEmoji]=useState(''),[groupPrivacy,setGroupPrivacy]=useState('public'),[groupImageUrl,setGroupImageUrl]=useState(''),[inviteCode,setInviteCode]=useState(''),[groupSaving,setGroupSaving]=useState(false);
   const [messages,setMessages]=useState([]),[messageText,setMessageText]=useState(''),[messageImageUrl,setMessageImageUrl]=useState(''),[messageUploading,setMessageUploading]=useState(false),[sending,setSending]=useState(false),[chatLoading,setChatLoading]=useState(false),[userStreak,setUserStreak]=useState(0),[showMembers,setShowMembers]=useState(false),[copyToast,setCopyToast]=useState('');
