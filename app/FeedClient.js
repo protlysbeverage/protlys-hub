@@ -276,7 +276,7 @@ function EditPost({ post, onDone, onCancel, onToast }) {
 }
 
 function ComposePost({ profile, onPosted }) {
-  const bodyRef = useRef(null); const titleRef = useRef(null); const fileRef = useRef(null);
+  const fileRef = useRef(null);
   const [postType, setPostType] = useState(() => {
     if (typeof window === 'undefined') return 'progress';
     const saved = window.localStorage.getItem('protlys-last-post-type');
@@ -352,11 +352,7 @@ function ComposePost({ profile, onPosted }) {
         <small>{unit}</small>
       </div>)}
     </div>}
-    {hasTitle && <input ref={titleRef} className="feed-title-input" value={title} onChange={e=>setTitle(e.target.value)} placeholder={postPlaceholder(postType)} aria-label={postType==='workout'?'Workout title':'Milestone title'} />}
-    <div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}>
-      <Avatar name={profile?.display_name} url={profile?.avatar_url} />
-      <textarea ref={bodyRef} value={body} onChange={e=>setBody(e.target.value)} placeholder={postPlaceholder(postType)} aria-label="Post text" style={{flex:1,minWidth:0,border:'none',outline:'none',fontSize:14,lineHeight:1.5,fontFamily:'inherit',resize:'vertical',minHeight:76,whiteSpace:'pre-wrap',color:'var(--ink)',background:'transparent'}} />
-    </div>
+    {hasTitle ? <input className="feed-title-input" value={title} onChange={e=>setTitle(e.target.value)} placeholder={postPlaceholder(postType)} aria-label={postType==='workout'?'Workout title':'Milestone title'} /> : <div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}><Avatar name={profile?.display_name} url={profile?.avatar_url} /><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder={postPlaceholder(postType)} aria-label="Post text" style={{flex:1,minWidth:0,border:'none',outline:'none',fontSize:14,lineHeight:1.5,fontFamily:'inherit',resize:'vertical',minHeight:76,whiteSpace:'pre-wrap',color:'var(--ink)',background:'transparent'}} /></div>}
     {preview && <div style={{position:'relative',marginBottom:12}}><img src={preview} alt="Selected photo" style={{width:'100%',borderRadius:12,maxHeight:280,objectFit:'cover'}} /><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);setImageData(null);if(fileRef.current)fileRef.current.value='';}} aria-label="Remove photo" style={{position:'absolute',top:8,right:8,width:32,height:32,borderRadius:'50%',border:0,background:'rgba(0,0,0,.65)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}><Icon name="x" size={16}/></button></div>}
     {error && <div role="alert" style={{fontSize:12,color:'#B3261E',marginBottom:10}}>{error}</div>}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,minWidth:0,borderTop:'1px solid var(--line)',paddingTop:7}}>
