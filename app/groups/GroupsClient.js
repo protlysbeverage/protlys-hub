@@ -1,5 +1,7 @@
 'use client';
 
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
+
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -35,7 +37,7 @@ export default function GroupsClient({ initialGroups = [] }) {
     <p className="subhead">Everyone starts together in the Protlys founding community.</p>
 
     <section className="hub-card" style={{marginTop:16,padding:18,cursor:group?'pointer':'default'}} onClick={function(){ if(group) window.location.href='/movement?tab=leaderboard'; }}>
-      {loading ? <div style={{display:'grid',gap:10}}><div style={{height:16,width:'45%',borderRadius:999,background:'var(--green-soft)'}}/><div style={{height:12,width:'70%',borderRadius:999,background:'var(--green-soft)'}}/></div> :
+      {loading ? <div style={{display:'flex',alignItems:'center',gap:9,minHeight:52}}><ProtlysLoader variant="inline" label="Loading group"/><span style={{fontSize:12,color:'var(--ink-45)'}}>Loading your group…</span></div> :
       group ? <div style={{display:'flex',alignItems:'center',gap:14}}>
         <div style={{width:52,height:52,borderRadius:'50%',display:'grid',placeItems:'center',background:'var(--green-soft)',color:'var(--green-dark)',fontWeight:900,fontSize:15,flex:'0 0 52px'}}>{initials(group.name)}</div>
         <div style={{minWidth:0,flex:1}}>
