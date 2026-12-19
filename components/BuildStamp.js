@@ -3,7 +3,6 @@ import {useEffect,useRef,useState} from 'react';
 export default function BuildStamp(){
   const [v,setV]=useState(null);
   const pressTimer=useRef(null);
-  const longPressTriggered=useRef(false);
   useEffect(()=>{
     let active=true;
     fetch('/version.json',{cache:'no-store'})
@@ -17,9 +16,7 @@ export default function BuildStamp(){
   };
   const startPress=()=>{
     clearPress();
-    longPressTriggered.current=false;
     pressTimer.current=window.setTimeout(()=>{
-      longPressTriggered.current=true;
       window.ProtlysNative?.openStepDebug?.();
     },750);
   };
