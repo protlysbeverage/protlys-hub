@@ -12,6 +12,7 @@ import GroupInviteSheet from '@/components/GroupInviteSheet';
 import {normalizeInviteCode} from '@/lib/group-invites';
 import ModerationSheet from '@/components/ModerationSheet';
 import { getBlockedUserIds } from '@/lib/blocks';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 
 const TYPE_META={steps:{label:'Steps',unit:'steps',icon:'👣'},protein:{label:'Protein',unit:'g',icon:'🥛'},movement_days:{label:'Movement days',unit:'days',icon:'🏃'},stillness:{label:'Stillness',unit:'min',icon:'🧘'},distance:{label:'Distance',unit:'km',icon:'📍'}};
 function dayLabel(ts){const d=new Date(ts),now=new Date(),todayKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(now),yesterday=new Date(todayKey+'T12:00:00+03:00');yesterday.setUTCDate(yesterday.getUTCDate()-1);const key=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(x);if(key(d)===todayKey)return 'Today';if(key(d)===key(yesterday))return 'Yesterday';return new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',day:'numeric',month:'short',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'}).format(d)}
@@ -40,6 +41,8 @@ export default function ChallengesClient(props){
   const activeToday=cachedFallback?(cachedSnapshot.activeToday||[]):initialActiveToday;
   const foundingCount=cachedFallback?Number(cachedSnapshot.foundingCount||0):initialFoundingCount;
   const router=useRouter();
+  const [isOffline,setIsOffline]=useState(false);
+  useEffect(()=>{const update=()=>setIsOffline(!navigator.onLine);update();window.addEventListener('offline',update);window.addEventListener('online',update);return()=>{window.removeEventListener('offline',update);window.removeEventListener('online',update)}},[]);
   useEffect(()=>{const refresh=()=>router.refresh();window.addEventListener('protlys:steps-updated',refresh);window.addEventListener('focus',refresh);return()=>{window.removeEventListener('protlys:steps-updated',refresh);window.removeEventListener('focus',refresh)}},[router]);
   const [supabase]=useState(()=>createClient());
   useEffect(()=>{
@@ -294,6 +297,7 @@ export default function ChallengesClient(props){
   if(groupView==='detail')return renderGroupDetail();
 
   return <div className="screen-pad" style={{maxWidth:620,margin:'0 auto',paddingTop:20,paddingBottom:24}}>
+    {isOffline && <div role="status" style={{display:'flex',alignItems:'center',gap:8,padding:'10px 12px',marginBottom:12,borderRadius:12,border:'1px solid var(--protlys-border)',background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:12}}><ProtlysLoader variant="inline" label="Offline"/><span style={{flex:1}}><strong>You're offline.</strong> {cachedFallback?'Showing your last saved challenges.':'No saved challenge data is available yet.'}</span><button type="button" onClick={()=>router.refresh()} style={{border:0,borderRadius:999,padding:'7px 10px',background:'#6BCB45',color:'#111',fontWeight:800}}>Try again</button></div>}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}><h1 style={{fontSize:26,margin:0}}>Challenges</h1><button type="button" className="btn-primary" onClick={()=>tab==='groups'?router.push('/challenges/new-group'):router.push('/challenges/new')} style={{width:'auto',margin:0,borderRadius:999,minHeight:44,padding:'0 16px'}}>{tab==='groups'?'New group':'New challenge'}</button></div>
     <div className="protlys-segmented-tabs" role="tablist" aria-label="Challenge sections"><span className="protlys-segmented-indicator" aria-hidden="true" data-active={tab}/>{[['challenges','Challenges'],['groups','Groups']].map(([v,label])=><button className={`protlys-segmented-tab${tab===v?' is-active':''}`} key={v} role="tab" aria-selected={tab===v} onClick={()=>chooseTab(v)}>{label}</button>)}</div>
     {error&&<div role="alert" style={{marginTop:14,padding:'11px 13px',borderRadius:12,background:'var(--berry-soft)',fontSize:12.5,fontWeight:700}}>{error}</div>}
