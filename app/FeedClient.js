@@ -228,7 +228,7 @@ function CommentsPanel({ postId, initialCount, onCommented, currentUserId, onMod
     if (result?.error) { setError(result.error); await loadComments(); }
   }
 
-  if (comments === null) return <div className="profile-comments" style={{ marginTop:10 }}><button type="button" onClick={loadComments} disabled={loading} style={{ border:0,background:'transparent',padding:0,color:'var(--ink-45)',fontSize:12,fontWeight:700,cursor:'pointer' }}>{loading?'Loading…':`${initialCount||0} ${initialCount===1?'comment':'comments'}`}</button>{error&&<div style={{color:'#B3261E',fontSize:12,marginTop:8}}>{error}</div>}<CommentInput postId={postId} onDone={async()=>{await loadComments();onCommented?.();}} /></div>;
+  if (comments === null) return <div className="profile-comments" style={{ marginTop:10 }}><button type="button" onClick={loadComments} disabled={loading} style={{ border:0,background:'transparent',padding:0,color:'var(--ink-45)',fontSize:12,fontWeight:700,cursor:'pointer' }}>{loading?<ProtlysLoader variant="inline" label="Loading comments"/>:`${initialCount||0} ${initialCount===1?'comment':'comments'}`}</button>{error&&<div style={{color:'#B3261E',fontSize:12,marginTop:8}}>{error}</div>}<CommentInput postId={postId} onDone={async()=>{await loadComments();onCommented?.();}} /></div>;
 
   const roots = comments.filter(comment => !comment.parent_comment_id);
   const replies = comments.filter(comment => comment.parent_comment_id);
@@ -410,7 +410,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     try {
       const result = await getFeedPageAction();
       if (result?.error) {
-        if (feedPostsCountRef.current) setIsOffline(true);
+        if (feedPostsCountRef.current || !navigator.onLine) setIsOffline(true);
         setFeedError(result.error);
         return;
       }
@@ -422,7 +422,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
       setHasMore(Boolean(result.hasMore));
       setNextOffset(Number(result.nextOffset || 0));
     } catch (error) {
-      if (feedPostsCountRef.current) setIsOffline(true);
+      setIsOffline(true);
       setFeedError(error?.message || 'Could not refresh the feed. Check your connection and try again.');
     } finally {
       setRefreshing(false);
@@ -561,7 +561,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     {slowLoading && !feedPosts.length && <div role="status" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:9,padding:'12px',color:'var(--protlys-muted)',fontSize:12,fontWeight:700}}><ProtlysLoader variant="inline"/>Slow connection</div>}
     {feedError && !feedPosts.length && !isOffline && <div role="alert" style={{padding:'12px 14px',marginBottom:14,border:'1px solid var(--protlys-border)',borderRadius:12,background:'var(--protlys-surface)',color:'var(--protlys-text)',fontSize:13}}>We couldn't refresh the feed. <button type="button" onClick={refreshFeed} style={{border:0,borderRadius:999,padding:'8px 12px',background:'#6BCB45',color:'#111',fontWeight:800,cursor:'pointer'}}>Try again</button></div>}
 
-    {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10}}>Refreshing your feed…</p>}
+    {refreshing && feedPosts.length > 0 && <p className="subhead" aria-live="polite" style={{marginBottom:10,display:'flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Refreshing your feed"/>Refreshing your feed…</p>}
     {!feedPosts.length && initialLoading && showFeedLoader && !slowLoading && <ProtlysLoader variant="full" label="Loading your Hub" />}
     {feedPosts?.length ? feedPosts.map(post => {
       const isLiked = liked.has(post.id);
@@ -603,7 +603,7 @@ export default function FeedClient({ posts, likedIds, userId, profile, loadError
     }) : feedError || initialLoading ? null : <EmptyState />}
 
     {hasMore && <div ref={sentinelRef} aria-live="polite" style={{display:'flex',justifyContent:'center',padding:'12px 0 22px',minHeight:48}}>
-      {loadingMore ? <span className="subhead">Loading more posts…</span> : <button type="button" onClick={loadMore} className="btn-secondary" style={{width:'auto',marginTop:0,padding:'9px 16px'}}>Load more</button>}
+      {loadingMore ? <span className="subhead" style={{display:'inline-flex',alignItems:'center',gap:7}}><ProtlysLoader variant="inline" label="Loading more posts"/>Loading more posts…</span> : <button type="button" onClick={loadMore} className="btn-secondary" style={{width:'auto',marginTop:0,padding:'9px 16px'}}>Load more</button>}
     </div>}
 
     {toast && <div style={{ position: 'fixed', left: '50%', bottom: 84, transform: 'translateX(-50%)', zIndex: 100, background: 'var(--ink)', color: '#fff', borderRadius: 999, padding: '10px 16px', fontSize: 13, fontWeight: 700, boxShadow: '0 8px 24px rgba(0,0,0,.2)' }}>{toast}</div>}
