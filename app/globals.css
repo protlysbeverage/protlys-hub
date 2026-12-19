@@ -992,3 +992,5 @@ body{min-height:100dvh}
 @keyframes protlys-cup-fill{from{transform:translateY(24px)}to{transform:translateY(-36px)}}
 @keyframes protlys-cup-wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
 @media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-cup-liquid,.protlys-cup-wave{animation:none}.protlys-loader-track>span{transition:none}}
+
+.protlys-loader-inline .protlys-loader-mascot{width:32px;height:35px;margin:0;flex:0 0 32px}.protlys-loader-inline .protlys-loader-svg{width:32px;height:35px;max-width:32px}
