@@ -9,6 +9,7 @@ import MovementActivity from '@/components/MovementActivity';
 import { ShareIconButton } from '@/components/ShareIcon';
 import { getShareData } from '@/lib/share-data';
 import NativeStepTrackerBootstrap from '@/components/NativeStepTrackerBootstrap';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 
 const ShareCardSheet = dynamic(() => import('@/components/ShareCardSheet'), { ssr: false });
 
@@ -382,7 +383,7 @@ export default function MovementClient({ userId = null, currentGoal = 7500 }) {
             </div>
           </div>
           <div className="mono" style={{fontSize:38,fontWeight:800,marginTop:8,minHeight:46}}>
-            {ready ? <AnimatedNumber value={currentTodaySteps}/> : <span aria-hidden="true" style={{display:'inline-block',width:120,height:42,borderRadius:8,background:'var(--surface)'}} />}
+            {ready ? <AnimatedNumber value={currentTodaySteps}/> : <ProtlysLoader variant="inline" label="Loading today's steps"/>}
           </div>
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginTop:9}}>
             <div style={{display:'flex',flexDirection:'column',padding:16,minHeight:96,borderRadius:11,background:'var(--green-soft)',boxSizing:'border-box'}}><div style={{display:'flex',alignItems:'center',gap:6,minWidth:0,minHeight:20}}><div className="t" style={{flex:1,minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>Distance</div>{hasMovement && <ShareIconButton label="Share distance" onClick={()=>openShare('distance')} />}</div><div className="mono" style={{fontSize:18,lineHeight:1.2,fontWeight:800,marginTop:'auto'}}>{ready ? <AnimatedNumber value={todayDistance} formatter={n => `${n.toFixed(1)} km`} /> : '—'}</div></div>
