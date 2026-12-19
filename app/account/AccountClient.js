@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import BuildStamp from '@/components/BuildStamp';
+import NativeStepTrackerBootstrap from '@/components/NativeStepTrackerBootstrap';
 
 const MemberShareSheet = dynamic(() => import('@/components/MemberShareSheet'), { ssr: false });
 const ProtlysLoader = dynamic(() => import('@/app/calculator/ProtlysLoader').then(module => module.ProtlysLoader), { ssr: false });
@@ -113,6 +114,7 @@ export default function AccountClient({ profile, greetingName, achievements = []
   const [dashboardCachedAt, setDashboardCachedAt] = useState(null);
   const dashboardCacheKey = profile?.id ? `protlys-dashboard-cache-v2:${profile.id}` : null;
   const dashboardRefreshInFlight = useRef(false);
+  const dashboardStepsRef = useRef(Number(todaySteps || 0));
 
   const refreshDashboard = useCallback(async () => {
     if (!profile?.id || dashboardRefreshInFlight.current) return;
@@ -142,18 +144,30 @@ export default function AccountClient({ profile, greetingName, achievements = []
       const recentWeek = rows
         .filter(row => row.step_date >= weekAgo && row.step_date <= today)
         .sort((a, b) => a.step_date.localeCompare(b.step_date));
-      const todayCount = Number(recentWeek.find(row => row.step_date === today)?.steps || 0);
+      const todayCount = Math.max(
+        dashboardStepsRef.current,
+        Number(recentWeek.find(row => row.step_date === today)?.steps || 0)
+      );
+      dashboardStepsRef.current = todayCount;
+      const normalizedWeek = [
+        ...recentWeek.filter(row => row.step_date !== today),
+        { step_date: today, steps: todayCount, source: 'android_sensor' },
+      ].sort((a, b) => a.step_date.localeCompare(b.step_date));
+      const normalizedRows = [
+        ...rows.filter(row => row.step_date !== today),
+        ...(todayCount > 0 ? [{ step_date: today, steps: todayCount, source: 'android_sensor' }] : []),
+      ].sort((a, b) => a.step_date.localeCompare(b.step_date));
 
-      setDashboardMovementDays(rows);
-      setDashboardWeekSteps(recentWeek);
+      setDashboardMovementDays(normalizedRows);
+      setDashboardWeekSteps(normalizedWeek);
       setDashboardTodaySteps(todayCount);
       setDashboardOffline(false);
       setDashboardCachedAt(Date.now());
       if (dashboardCacheKey) {
         try {
           localStorage.setItem(dashboardCacheKey, JSON.stringify({
-            movementDays: rows,
-            weekSteps: recentWeek,
+            movementDays: normalizedRows,
+            weekSteps: normalizedWeek,
             todaySteps: todayCount,
             cachedAt: Date.now(),
           }));
@@ -178,7 +192,9 @@ export default function AccountClient({ profile, greetingName, achievements = []
           const safeWeek = (Array.isArray(cached.weekSteps) ? cached.weekSteps : []).filter(row => row.source !== 'health_connect' && !row.is_flagged);
           setDashboardMovementDays(safeDays);
           setDashboardWeekSteps(safeWeek);
-          setDashboardTodaySteps(Number(safeWeek.find(row => row.step_date === localDateStr())?.steps || 0));
+          const cachedToday = Number(safeWeek.find(row => row.step_date === localDateStr())?.steps || 0);
+          dashboardStepsRef.current = cachedToday;
+          setDashboardTodaySteps(cachedToday);
           setDashboardCachedAt(cached.cachedAt || null);
           setDashboardOffline(!navigator.onLine);
         }
@@ -194,6 +210,56 @@ export default function AccountClient({ profile, greetingName, achievements = []
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [dashboardCacheKey, refreshDashboard]);
+  useEffect(() => {
+    const applyNativeSteps = (event) => {
+      const incoming = Math.max(0, Number(event?.detail?.steps || 0));
+      const next = Math.max(dashboardStepsRef.current, incoming);
+      if (next <= dashboardStepsRef.current) return;
+      dashboardStepsRef.current = next;
+      const today = localDateStr();
+      const todayRow = { step_date: today, steps: next, source: 'android_sensor' };
+      setDashboardTodaySteps(next);
+      setDashboardWeekSteps(rows => [
+        ...rows.filter(row => row.step_date !== today),
+        todayRow,
+      ].sort((a, b) => a.step_date.localeCompare(b.step_date)));
+      setDashboardMovementDays(rows => [
+        ...rows.filter(row => row.step_date !== today),
+        todayRow,
+      ].sort((a, b) => a.step_date.localeCompare(b.step_date)));
+      if (dashboardCacheKey) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(dashboardCacheKey) || '{}');
+          const days = Array.isArray(cached.movementDays) ? cached.movementDays : [];
+          const week = Array.isArray(cached.weekSteps) ? cached.weekSteps : [];
+          localStorage.setItem(dashboardCacheKey, JSON.stringify({
+            ...cached,
+            movementDays: [...days.filter(row => row.step_date !== today), todayRow].sort((a, b) => a.step_date.localeCompare(b.step_date)),
+            weekSteps: [...week.filter(row => row.step_date !== today), todayRow].sort((a, b) => a.step_date.localeCompare(b.step_date)),
+            todaySteps: next,
+            cachedAt: Date.now(),
+          }));
+        } catch {}
+      }
+    };
+    let unsubscribe = null;
+    const attachNative = () => {
+      const native = window.ProtlysNative;
+      if (!native?.isAvailable) return;
+      applyNativeSteps({ detail: { steps: native.getTodaySteps?.() || 0 } });
+      unsubscribe?.();
+      unsubscribe = native.onStepsChanged?.(steps => applyNativeSteps({ detail: { steps } })) || null;
+    };
+    attachNative();
+    window.addEventListener('protlys:native-ready', attachNative);
+    window.addEventListener('protlys:steps-updated', applyNativeSteps);
+    return () => {
+      window.removeEventListener('protlys:native-ready', attachNative);
+      window.removeEventListener('protlys:steps-updated', applyNativeSteps);
+      unsubscribe?.();
+    };
+  }, [dashboardCacheKey]);
+
   const [memberShareOpen, setMemberShareOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const [highlightedDay, setHighlightedDay] = useState('');
