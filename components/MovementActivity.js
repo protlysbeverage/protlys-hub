@@ -537,8 +537,7 @@ export default function MovementActivity({ days = [], compact = false, title = '
           </div>
           
           {(historyError || monthError || monthLoading) && <div style={{fontSize:10.5,color:historyError||monthError?'var(--ink-70)':'var(--ink-45)',marginBottom:8,textAlign:'center'}}>{historyError || monthError || <span style={{display:'inline-flex',alignItems:'center',gap:5}}><ProtlysLoader variant="inline" label="Loading movement"/>Loading movement…</span>}{(historyError || monthError) && <button type="button" onClick={() => { if (historyError) { setHistoryReady(false); setHistoryError(''); } else { setMonthRetry(v => v + 1); } }} style={{marginLeft:6,minHeight:32,padding:'0 10px',border:'1px solid var(--line)',borderRadius:999,background:'var(--surface)',color:'var(--ink)',fontSize:10,fontWeight:800}}>Retry</button>}</div>}
-          {monthLoading && <div aria-label="Loading month" style={{display:"flex",justifyContent:"center",padding:"8px 0"}}><ProtlysLoader variant="inline" label="Loading movement calendar"/></div>
-          <div className="movement-calendar-grid" style={{opacity:monthLoading?.45:1,transition:'opacity 120ms ease'}}>
+          <div className="movement-calendar-grid" style={{opacity:monthLoading ? .45 : 1,transition:'opacity 120ms ease'}}>
             {['S','M','T','W','T','F','S'].map((d, i) => <div key={`${d}-${i}`} style={{textAlign:'center',fontSize:9,color:'var(--ink-45)',fontWeight:800,paddingBottom:2,minHeight:16}}>{d}</div>)}
             {calendar.map((d, i) => {
               if (!d) return <div className="movement-calendar-day empty" key={`blank-${i}`} />;
