@@ -20,9 +20,10 @@ export default function ThemeToggle() {
     const preferred = saved === 'dark' ? 'dark' : 'light';
     setDark(preferred === 'dark');
     applyTheme(preferred);
-    window.ProtlysNative?.setTheme?.(preferred);
-
-
+    const syncNativeTheme = () => window.ProtlysNative?.setTheme?.(preferred);
+    syncNativeTheme();
+    window.addEventListener('protlys:native-ready', syncNativeTheme);
+    return () => window.removeEventListener('protlys:native-ready', syncNativeTheme);
   }, []);
 
   function toggle() {
