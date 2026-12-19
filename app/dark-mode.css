@@ -141,10 +141,10 @@ html.protlys-dark .protlys-app .sidebar-brand img {
   align-items:center;
   justify-content:center;
   padding:0;
-  border:1.5px solid #0F2A4A;
+  border:1.5px solid var(--protlys-text);
   border-radius:50%;
-  background:#FFFFFF;
-  color:#0F2A4A;
+  background:var(--protlys-surface);
+  color:var(--protlys-text);
   box-shadow:0 2px 10px rgba(15,42,74,.16);
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
@@ -154,8 +154,8 @@ html.protlys-dark .protlys-app .sidebar-brand img {
 .theme-toggle:focus-visible { outline:3px solid rgba(85,201,125,.45);outline-offset:2px; }
 .theme-toggle-icon { width:20px;height:20px;display:flex;align-items:center;justify-content:center; }
 .theme-toggle svg { width:20px;height:20px;display:block; }
-.theme-toggle.is-light { background:#FFFFFF;color:#0F2A4A;border-color:#0F2A4A; }
-.theme-toggle.is-dark { background:#151815;color:#6BCB45;border-color:#6BCB45;box-shadow:0 2px 12px rgba(0,0,0,.28); }
+.theme-toggle.is-light { background:var(--protlys-surface);color:var(--protlys-text);border-color:var(--protlys-text); }
+.theme-toggle.is-dark { background:var(--protlys-surface);color:#6BCB45;border-color:#6BCB45;box-shadow:0 2px 12px rgba(0,0,0,.28); }
 
 @media (min-width:900px) {
   html.protlys-dark .protlys-app { background:#090C0A!important; }
