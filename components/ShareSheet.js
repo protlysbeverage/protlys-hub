@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ShareIcon } from './ShareIcon';
+import { ProtlysLoader } from '@/app/calculator/ProtlysLoader';
 
 function getThemeVars() {
   const app = document.querySelector('.protlys-app');
@@ -136,7 +137,7 @@ export default function ShareSheet({
         </div>
         <div className="protlys-share-scroll">
           <div className="protlys-share-preview-wrap">
-            {previewLoading && <div className="protlys-share-skeleton" aria-label="Preparing share preview" />}
+            {previewLoading && <ProtlysLoader variant="inline" label="Preparing share preview" />}
             {!previewLoading && previewUrl && <img className="protlys-share-preview" src={previewUrl} alt="Share card preview" />}
             {!previewLoading && !previewUrl && previewError && (
               <div className="protlys-share-error"><span>Couldn’t prepare the preview.</span><button type="button" onClick={onRetry}>Retry</button></div>
