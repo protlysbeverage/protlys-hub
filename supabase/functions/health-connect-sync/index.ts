@@ -132,12 +132,15 @@ Deno.serve(async (req) => {
       ? undefined
       : source === "android_sensor"
         ? (stored?.source === "health_connect" || stored?.source === "health_connect_fallback" ? undefined : stored)
-        : (stored?.source === "android_sensor" ? stored : stored);
+        : stored;
+    // A sensor day is authoritative: never replace it with a Health Connect
+    // fallback, even when the fallback reports a larger aggregate.
+    const keepSensor = source === "health_connect_fallback" && existing?.source === "android_sensor";
     const keepIncoming = !existing || incomingSteps >= (existing?.steps ?? 0);
     return {
       step_date: date,
-      steps: Math.max(incomingSteps, existing?.steps ?? 0),
-      source: keepIncoming ? source : (existing?.source || source),
+      steps: keepSensor ? existing.steps : Math.max(incomingSteps, existing?.steps ?? 0),
+      source: keepSensor ? "android_sensor" : (keepIncoming ? source : (existing?.source || source)),
     };
   });
 
