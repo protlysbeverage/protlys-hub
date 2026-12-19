@@ -22,10 +22,49 @@ function calculateCurrentStepStreak(rows){const keys=[...new Set((rows||[]).filt
 function milestoneText(count,cap){if(!cap)return count===0?'Be one of the first to join.':`${count} ${count===1?'person is':'people are'} already in.`;if(count>=cap)return 'The founding 250 is full.';const milestones=[10,25,50,100,150,200,250],next=milestones.find(n=>n>count)||cap,left=next-count;if(count===0)return `Be one of the first ${next} members.`;return `${left} more ${left===1?'member':'members'} to reach ${next}.`}
 function GroupCard({group,members,userId,onOpen,lastMessage,unread=0,onJoin}){const mine=members.some(m=>m.id===userId),count=members.length;const time=lastMessage?messageTime(lastMessage.created_at):'';return <div onClick={()=>mine&&onOpen(group.id)} style={{display:'flex',alignItems:'center',gap:11,minHeight:68,padding:'9px 2px',borderBottom:'1px solid var(--line)',cursor:mine?'pointer':'default'}}><div style={{width:48,height:48,borderRadius:'50%',background:'var(--green-soft)',display:'grid',placeItems:'center',fontSize:22,overflow:'hidden',flexShrink:0}}>{group.image_url?<img src={group.image_url} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}}/>:(group.emoji||group.name?.charAt(0)||'G')}</div><div style={{flex:1,minWidth:0}}><div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8}}><strong style={{fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{group.name}</strong>{mine&&<span style={{fontSize:9.5,color:'var(--ink-45)',flexShrink:0}}>{time}</span>}</div>{mine?<div style={{display:'flex',alignItems:'center',gap:7,marginTop:4}}><span style={{flex:1,minWidth:0,fontSize:11.5,color:'var(--ink-45)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{lastMessage?`${lastMessage.sender_name}: ${lastMessage.text||'Photo'}`:'No messages yet'}</span>{unread>0&&<span style={{minWidth:20,height:20,padding:'0 6px',borderRadius:999,background:'var(--green)',color:'#fff',fontSize:10,fontWeight:900,display:'grid',placeItems:'center'}}>{unread>99?'99+':unread}</span>}</div>:<div style={{fontSize:11,color:'var(--ink-45)',marginTop:4}}>{count} {count===1?'member':'members'} · public</div>}</div>{!mine&&group.privacy==='public'&&<button type="button" onClick={e=>{e.stopPropagation();onJoin(group.id)}} className="btn-primary" style={{width:'auto',minHeight:44,margin:0,padding:'0 14px',borderRadius:999}}>Join</button>}</div>}
 
-export default function ChallengesClient({challenges=[],joinedIds=[],memberCounts={},memberPreviews={},progressByChallenge={},challengeLeaderboards={},userId,isAdmin=false,groups=[],groupMembers={},groupLastMessages={},unreadCounts={},activeToday=[],foundingCount=0}){
+export default function ChallengesClient(props){
+  const {challenges:initialChallenges=[],joinedIds:initialJoinedIds=[],memberCounts:initialMemberCounts={},memberPreviews:initialMemberPreviews={},progressByChallenge:initialProgressByChallenge={},challengeLeaderboards:initialChallengeLeaderboards={},userId,isAdmin=false,groups:initialGroups=[],groupMembers:initialGroupMembers={},groupLastMessages:initialGroupLastMessages={},unreadCounts:initialUnreadCounts={},activeToday:initialActiveToday=[],foundingCount:initialFoundingCount=0}=props;
+  const cacheKey = userId ? `protlys-challenges-cache-v1:${userId}` : null;
+  const [cachedSnapshot,setCachedSnapshot]=useState(null);
+  const cachedFallback=Boolean(cachedSnapshot&&!initialChallenges.length&&!initialGroups.length);
+  const challenges=cachedFallback?(cachedSnapshot.challenges||[]):initialChallenges;
+  const joinedIds=cachedFallback?(cachedSnapshot.joinedIds||[]):initialJoinedIds;
+  const memberCounts=cachedFallback?(cachedSnapshot.memberCounts||{}):initialMemberCounts;
+  const memberPreviews=cachedFallback?(cachedSnapshot.memberPreviews||{}):initialMemberPreviews;
+  const progressByChallenge=cachedFallback?(cachedSnapshot.progressByChallenge||{}):initialProgressByChallenge;
+  const challengeLeaderboards=cachedFallback?(cachedSnapshot.challengeLeaderboards||{}):initialChallengeLeaderboards;
+  const groups=cachedFallback?(cachedSnapshot.groups||[]):initialGroups;
+  const groupMembers=cachedFallback?(cachedSnapshot.groupMembers||{}):initialGroupMembers;
+  const groupLastMessages=cachedFallback?(cachedSnapshot.groupLastMessages||{}):initialGroupLastMessages;
+  const unreadCounts=cachedFallback?(cachedSnapshot.unreadCounts||{}):initialUnreadCounts;
+  const activeToday=cachedFallback?(cachedSnapshot.activeToday||[]):initialActiveToday;
+  const foundingCount=cachedFallback?Number(cachedSnapshot.foundingCount||0):initialFoundingCount;
   const router=useRouter();
   useEffect(()=>{const refresh=()=>router.refresh();window.addEventListener('protlys:steps-updated',refresh);window.addEventListener('focus',refresh);return()=>{window.removeEventListener('protlys:steps-updated',refresh);window.removeEventListener('focus',refresh)}},[router]);
   const [supabase]=useState(()=>createClient());
+  useEffect(()=>{
+    if(!cacheKey)return;
+    try{
+      const cached=JSON.parse(window.localStorage.getItem(cacheKey)||'null');
+      if(cached&&(!initialChallenges.length&&!initialGroups.length))setCachedSnapshot(cached);
+    }catch{}
+  },[cacheKey,initialChallenges.length,initialGroups.length]);
+  useEffect(()=>{
+    if(!cacheKey||(!initialChallenges.length&&!initialGroups.length))return;
+    try{window.localStorage.setItem(cacheKey,JSON.stringify({
+      challenges:initialChallenges,joinedIds:initialJoinedIds,memberCounts:initialMemberCounts,
+      memberPreviews:initialMemberPreviews,progressByChallenge:initialProgressByChallenge,
+      challengeLeaderboards:initialChallengeLeaderboards,groups:initialGroups,groupMembers:initialGroupMembers,
+      groupLastMessages:initialGroupLastMessages,unreadCounts:initialUnreadCounts,activeToday:initialActiveToday,
+      foundingCount:initialFoundingCount,cachedAt:Date.now()
+    }));}catch{}
+  },[cacheKey,initialChallenges,initialJoinedIds,initialMemberCounts,initialMemberPreviews,initialProgressByChallenge,initialChallengeLeaderboards,initialGroups,initialGroupMembers,initialGroupLastMessages,initialUnreadCounts,initialActiveToday,initialFoundingCount]);
+  useEffect(()=>{
+    if(!cachedFallback)return;
+    setJoined(new Set(joinedIds));
+    setCounts({...memberCounts});
+    setLastMessages({...groupLastMessages});
+  },[cachedFallback]);
   const [tab,setTab]=useState('challenges'),[joined,setJoined]=useState(()=>new Set(joinedIds)),[counts,setCounts]=useState(()=>({...memberCounts}));
   const [lastMessages,setLastMessages]=useState(()=>({...groupLastMessages}));
   const [error,setError]=useState(''),[details,setDetails]=useState(null),[showCreate,setShowCreate]=useState(false),[creating,setCreating]=useState(false),[editing,setEditing]=useState(null),[saving,setSaving]=useState(false);
