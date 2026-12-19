@@ -22,7 +22,7 @@ export default function BuildStamp(){
   };
   const openDebug=()=>window.ProtlysNative?.openStepDebug?.();
   return <div
-    aria-label="Application version. Long press for step diagnostics."
+    aria-label="Application version"
     title="Long press for step diagnostics"
     role="button"
     tabIndex={0}
