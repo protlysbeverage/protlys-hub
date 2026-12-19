@@ -550,7 +550,7 @@ html.protlys-dark .protlys-onboarding{
   font:700 13px/1 'Manrope',sans-serif;cursor:pointer;
 }
 .protlys-onboarding-pill.is-selected{
-  background:#6BCB45;border-color:#6BCB45;color:#111111;
+  background:var(--protlys-green);border-color:#6BCB45;color:#111111;
 }
 html:not(.protlys-dark) .protlys-onboarding-pill.is-selected{
   background:#4F9F35;border-color:#4F9F35;color:#FFFFFF;
@@ -586,7 +586,7 @@ html:not(.protlys-dark) .protlys-onboarding-pill.is-selected{
   font-size:10.5px;line-height:1.45;text-align:center;color:var(--onboard-muted);
 }
 html.protlys-dark .protlys-app .protlys-onboarding .btn-primary{
-  background:#6BCB45;color:#111111;
+  background:var(--protlys-green);color:#111111;
 }
 html.protlys-dark .protlys-app .protlys-onboarding .btn-secondary{
   background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.28);
@@ -976,7 +976,7 @@ body{min-height:100dvh}
 .protlys-loader-brand{display:flex;align-items:center;gap:8px;color:var(--protlys-text);font-weight:900;font-size:22px;letter-spacing:.13em}
 .protlys-loader-brand svg{display:block;flex:none}
 .protlys-loader-track{width:200px;max-width:72vw;height:4px;border-radius:999px;overflow:hidden;background:var(--protlys-border)}
-.protlys-loader-track>span{display:block;height:100%;border-radius:inherit;background:#6BCB45;transition:width .18s ease}
+.protlys-loader-track>span{display:block;height:100%;border-radius:inherit;background:var(--protlys-green);transition:width .18s ease}
 .protlys-loader-track>span.is-looping{width:36%;animation:protlys-loader-progress 1.7s ease-in-out infinite}
 .protlys-loader-status{margin:0;color:var(--protlys-muted);font-size:12px;font-weight:600;letter-spacing:.01em}
 .protlys-loader-inline{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;vertical-align:middle}
@@ -985,7 +985,7 @@ body{min-height:100dvh}
 .protlys-loader-button svg{display:block}
 .protlys-loader-offline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px;text-align:center;color:var(--protlys-text)}
 .protlys-loader-offline span{font-size:12px;color:var(--protlys-muted)}
-.protlys-loader-offline button{margin-top:5px;border:0;border-radius:999px;padding:10px 18px;background:#6BCB45;color:#111;font-weight:800}
+.protlys-loader-offline button{margin-top:5px;border:0;border-radius:999px;padding:10px 18px;background:var(--protlys-green);color:#111;font-weight:800}
 .protlys-cup-liquid{transform-box:fill-box;transform-origin:center;animation:protlys-cup-fill 2.1s ease-in-out infinite alternate}
 .protlys-cup-wave{animation:protlys-cup-wave 1.2s linear infinite}
 @keyframes protlys-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
