@@ -12,7 +12,7 @@ const Cup = memo(function Cup({ progress = null, size = 76, className = '' }) {
       <path d="M62 25h8c10 0 13 7 13 15s-5 16-15 16h-7" fill="none" stroke="var(--protlys-text)" strokeWidth="7" strokeLinecap="round" />
       <path d="M15 10h47v55c0 12-8 20-20 20H35c-12 0-20-8-20-20z" fill="var(--protlys-surface)" stroke="var(--protlys-text)" strokeWidth="5" strokeLinejoin="round" />
       <g clipPath={`url(#${clipId})`}>
-        <rect x="13" y={85 - (level * .72)} width="52" height={level * .72 + 2} fill="#6BCB45" className={progress == null ? 'protlys-cup-liquid' : ''} />
+        <rect x="13" y={progress == null ? 10 : 85 - (level * .72)} width="52" height={progress == null ? 77 : level * .72 + 2} fill="#6BCB45" className={progress == null ? 'protlys-cup-liquid' : ''} />
         <path d="M13 45q7-4 14 0t14 0t14 0t14 0" fill="none" stroke="#6BCB45" strokeWidth="3" className={progress == null ? 'protlys-cup-wave' : ''} />
       </g>
       <path d="M15 10h47v55c0 12-8 20-20 20H35c-12 0-20-8-20-20z" fill="none" stroke="var(--protlys-text)" strokeWidth="5" strokeLinejoin="round" />
