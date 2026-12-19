@@ -286,9 +286,10 @@ function ComposePost({ profile, onPosted }) {
   const [stats, setStats] = useState({ steps: '', distance: '', duration: '' });
   const [loading, setLoading] = useState(false); const [error, setError] = useState('');
   const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
   const isMetricsType = postType === 'progress' || postType === 'run';
   const hasTitle = postType === 'workout' || postType === 'milestone';
-  const bodyText = () => bodyRef.current?.value?.trim() || '';
+  const bodyText = () => body.trim();
   const hasStats = isMetricsType && Object.values(stats).some(value => String(value).trim());
   const canPost = Boolean(bodyText() || title.trim() || hasStats || imageData);
   function chooseType(value) {
@@ -313,7 +314,7 @@ function ComposePost({ profile, onPosted }) {
       const statsData = isMetricsType && hasStats ? { steps: stats.steps || null, distance: stats.distance || null, duration: stats.duration || null } : null;
       const result = await createFeedPostAction({ body, postType, stats: statsData, imageBase64: imageData?.base64 || null, imageName: imageData?.name || null, imageType: imageData?.type || null });
       if (result?.error) { setError(result.error); return; }
-      if (bodyRef.current) bodyRef.current.value = '';
+      setBody('');
       if (preview) URL.revokeObjectURL(preview);
       setPreview(null); setImageData(null); setStats({ steps: '', distance: '', duration: '' }); setTitle('');
       if (fileRef.current) fileRef.current.value = '';
@@ -354,7 +355,7 @@ function ComposePost({ profile, onPosted }) {
     {hasTitle && <input ref={titleRef} className="feed-title-input" value={title} onChange={e=>setTitle(e.target.value)} placeholder={postPlaceholder(postType)} aria-label={postType==='workout'?'Workout title':'Milestone title'} />}
     <div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}>
       <Avatar name={profile?.display_name} url={profile?.avatar_url} />
-      <textarea ref={bodyRef} placeholder={postPlaceholder(postType)} aria-label="Post text" style={{flex:1,minWidth:0,border:'none',outline:'none',fontSize:14,lineHeight:1.5,fontFamily:'inherit',resize:'vertical',minHeight:76,whiteSpace:'pre-wrap',color:'var(--ink)',background:'transparent'}} />
+      <textarea ref={bodyRef} value={body} onChange={e=>setBody(e.target.value)} placeholder={postPlaceholder(postType)} aria-label="Post text" style={{flex:1,minWidth:0,border:'none',outline:'none',fontSize:14,lineHeight:1.5,fontFamily:'inherit',resize:'vertical',minHeight:76,whiteSpace:'pre-wrap',color:'var(--ink)',background:'transparent'}} />
     </div>
     {preview && <div style={{position:'relative',marginBottom:12}}><img src={preview} alt="Selected photo" style={{width:'100%',borderRadius:12,maxHeight:280,objectFit:'cover'}} /><button type="button" onClick={()=>{URL.revokeObjectURL(preview);setPreview(null);setImageData(null);if(fileRef.current)fileRef.current.value='';}} aria-label="Remove photo" style={{position:'absolute',top:8,right:8,width:32,height:32,borderRadius:'50%',border:0,background:'rgba(0,0,0,.65)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'}}><Icon name="x" size={16}/></button></div>}
     {error && <div role="alert" style={{fontSize:12,color:'#B3261E',marginBottom:10}}>{error}</div>}
