@@ -56,7 +56,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#6BCB45',
+  themeColor: '#F7F8F6',
 };
 
 export default function RootLayout({ children }) {
@@ -64,13 +64,14 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
-        <meta name="color-scheme" content="light dark" />
-        <meta name="theme-color" content="#6BCB45" />
+        <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#F7F8F6" />
         <script dangerouslySetInnerHTML={{ __html: String.raw`(()=> {
           try {
             const root = document.documentElement;
             const saved = localStorage.getItem('protlys-theme');
-            const dark = saved === 'dark';
+            const explicitChoice = localStorage.getItem('protlys-theme-choice') === 'explicit';
+            const dark = explicitChoice && saved === 'dark';
             root.dataset.theme = dark ? 'dark' : 'light';
             const background = dark ? '#0D0F0E' : '#F7F8F6';
             root.style.backgroundColor = background;
@@ -78,6 +79,8 @@ export default function RootLayout({ children }) {
             prepaint.textContent = 'html,body{background:'+background+'!important}';
             document.head.appendChild(prepaint);
             root.style.colorScheme = dark ? 'dark' : 'light';
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', background);
             root.classList.toggle('protlys-dark', dark);
             window.__PROTLYS_BUILD_ID__ = '${BUILD_ID}';
             const retryChunk = async () => {
@@ -97,24 +100,7 @@ export default function RootLayout({ children }) {
               const message = event && event.message || '';
               return (source && source.includes('/_next/static/chunks/')) || /ChunkLoadError|Loading chunk .* failed|Failed to load chunk/i.test(message);
             };
-            window.onerror = (message, source, line, column, error) => {
-              if (/ChunkLoadError|Loading chunk .* failed/i.test(String(message || ''))) {
-                retryChunk();
-                return false;
-              }
-              try {
-                if (!document.getElementById('protlys-runtime-retry')) {
-                  const panel = document.createElement('div');
-                  panel.id = 'protlys-runtime-retry';
-                  panel.setAttribute('role', 'alert');
-                  panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:var(--protlys-bg,#F7F8F6);color:var(--protlys-text,#111);font:14px Arial,sans-serif';
-                  panel.innerHTML = '<div style="width:min(100%,360px);padding:26px;border:1px solid var(--protlys-border,#D9DDD8);border-radius:18px;background:var(--protlys-surface,#fff);text-align:center"><img src="/protlys-logo-exact.png" alt="Protlys" style="width:110px;height:auto;margin-bottom:14px"><h1 style="font-size:20px;margin:0 0 8px">Something went wrong</h1><p style="color:var(--protlys-muted,#6F756F);line-height:1.5">The app hit an unexpected error. Your saved data has not been cleared.</p><button id="protlys-runtime-retry-button" style="border:0;border-radius:999px;padding:11px 20px;background:#6BCB45;color:#111;font-weight:800">Retry</button></div>';
-                  document.body.appendChild(panel);
-                  panel.querySelector('#protlys-runtime-retry-button').addEventListener('click', () => window.location.reload());
-                }
-              } catch {}
-              return false;
-            };
+            // Keep the framework's error instrumentation intact so client failures reach Sentry.
             window.addEventListener('error', event => {
               if (isChunkFailure(event)) retryChunk();
             }, true);

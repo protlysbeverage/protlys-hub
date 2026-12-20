@@ -9,6 +9,8 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
   document.documentElement.classList.toggle('protlys-dark', isDark);
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  themeMeta?.setAttribute('content', isDark ? '#0D0F0E' : '#F7F8F6');
   document.querySelector('.protlys-app')?.classList.toggle('theme-dark', isDark);
 }
 
@@ -17,7 +19,8 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    const preferred = saved === 'dark' ? 'dark' : 'light';
+    const explicitChoice = window.localStorage.getItem('protlys-theme-choice') === 'explicit';
+    const preferred = explicitChoice && saved === 'dark' ? 'dark' : 'light';
     setDark(preferred === 'dark');
     applyTheme(preferred);
     const syncNativeTheme = () => window.ProtlysNative?.setTheme?.(preferred);
@@ -30,6 +33,7 @@ export default function ThemeToggle() {
     const next = dark ? 'light' : 'dark';
     setDark(next === 'dark');
     window.localStorage.setItem(STORAGE_KEY, next);
+    window.localStorage.setItem('protlys-theme-choice', 'explicit');
     applyTheme(next);
     window.ProtlysNative?.setTheme?.(next);
   }
