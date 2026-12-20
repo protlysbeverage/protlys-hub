@@ -70,7 +70,8 @@ export default function RootLayout({ children }) {
           try {
             const root = document.documentElement;
             const saved = localStorage.getItem('protlys-theme');
-            const dark = saved === 'dark';
+            const explicitChoice = localStorage.getItem('protlys-theme-choice') === 'explicit';
+            const dark = explicitChoice && saved === 'dark';
             root.dataset.theme = dark ? 'dark' : 'light';
             const background = dark ? '#0D0F0E' : '#F7F8F6';
             root.style.backgroundColor = background;
@@ -97,24 +98,7 @@ export default function RootLayout({ children }) {
               const message = event && event.message || '';
               return (source && source.includes('/_next/static/chunks/')) || /ChunkLoadError|Loading chunk .* failed|Failed to load chunk/i.test(message);
             };
-            window.onerror = (message, source, line, column, error) => {
-              if (/ChunkLoadError|Loading chunk .* failed/i.test(String(message || ''))) {
-                retryChunk();
-                return false;
-              }
-              try {
-                if (!document.getElementById('protlys-runtime-retry')) {
-                  const panel = document.createElement('div');
-                  panel.id = 'protlys-runtime-retry';
-                  panel.setAttribute('role', 'alert');
-                  panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:var(--protlys-bg,#F7F8F6);color:var(--protlys-text,#111);font:14px Arial,sans-serif';
-                  panel.innerHTML = '<div style="width:min(100%,360px);padding:26px;border:1px solid var(--protlys-border,#D9DDD8);border-radius:18px;background:var(--protlys-surface,#fff);text-align:center"><img src="/protlys-logo-exact.png" alt="Protlys" style="width:110px;height:auto;margin-bottom:14px"><h1 style="font-size:20px;margin:0 0 8px">Something went wrong</h1><p style="color:var(--protlys-muted,#6F756F);line-height:1.5">The app hit an unexpected error. Your saved data has not been cleared.</p><button id="protlys-runtime-retry-button" style="border:0;border-radius:999px;padding:11px 20px;background:#6BCB45;color:#111;font-weight:800">Retry</button></div>';
-                  document.body.appendChild(panel);
-                  panel.querySelector('#protlys-runtime-retry-button').addEventListener('click', () => window.location.reload());
-                }
-              } catch {}
-              return false;
-            };
+            // Do not override window.onerror: Next.js and Sentry need the original runtime error.
             window.addEventListener('error', event => {
               if (isChunkFailure(event)) retryChunk();
             }, true);
@@ -128,7 +112,20 @@ export default function RootLayout({ children }) {
             if ('serviceWorker' in navigator) {
               navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(registration => registration.update()).catch(() => {});
             }
-          } catch {}
+          } catch {
+            try {
+              const root = document.documentElement;
+              root.dataset.theme = 'light';
+              root.classList.remove('protlys-dark');
+              root.style.colorScheme = 'light';
+              root.style.backgroundColor = '#F7F8F6';
+              const meta = document.querySelector('meta[name="theme-color"]');
+              if (meta) meta.setAttribute('content', '#F7F8F6');
+              const fallback = document.createElement('style');
+              fallback.textContent = 'html,body{background:#F7F8F6!important;color:#111!important}';
+              document.head.appendChild(fallback);
+            } catch {}
+          }
         })()` }} />
       </head>
       <body data-build-id={BUILD_ID}><ReferralAttribution />{children}</body>
