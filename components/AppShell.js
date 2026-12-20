@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import dynamic from 'next/dynamic';
 import ThemeToggle from '@/components/ThemeToggle';
+import BuildStamp from '@/components/BuildStamp';
 import FeedVisualPatch from '@/components/FeedVisualPatch';
 const DotClient = dynamic(() => import('@/app/dot/DotClient'), { ssr: false });
 
@@ -408,6 +409,7 @@ export default function AppShell({ children }) {
     ) : null}
 
     <section className="screen active">{children}</section>
+    {!chatMode && !overlayOpen ? <div style={{ padding: "8px 12px calc(8px + env(safe-area-inset-bottom, 0px))", textAlign: "center" }}><BuildStamp /></div> : null}
 
     {expandedNav&&!chatMode&&!overlayOpen ? <>
       <div className="hub-expand-backdrop" onClick={()=>setExpandedNav(false)} aria-hidden="true" />
