@@ -126,7 +126,7 @@ export default function RootLayout({ children }) {
               document.head.appendChild(fallback);
             } catch {}
           }
-        })() }} />
+        })()` }} />
       </head>
       <body data-build-id={BUILD_ID}><ReferralAttribution />{children}</body>
     </html>
