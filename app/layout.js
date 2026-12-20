@@ -128,8 +128,21 @@ export default function RootLayout({ children }) {
             if ('serviceWorker' in navigator) {
               navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(registration => registration.update()).catch(() => {});
             }
-          } catch {}
-        })()` }} />
+          } catch {
+            try {
+              const root = document.documentElement;
+              root.dataset.theme = 'light';
+              root.classList.remove('protlys-dark');
+              root.style.colorScheme = 'light';
+              root.style.backgroundColor = '#F7F8F6';
+              const meta = document.querySelector('meta[name="theme-color"]');
+              if (meta) meta.setAttribute('content', '#F7F8F6');
+              const fallback = document.createElement('style');
+              fallback.textContent = 'html,body{background:#F7F8F6!important;color:#111!important}';
+              document.head.appendChild(fallback);
+            } catch {}
+          }
+        })() }} />
       </head>
       <body data-build-id={BUILD_ID}><ReferralAttribution />{children}</body>
     </html>
