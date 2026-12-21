@@ -56,7 +56,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#6BCB45',
+  themeColor: '#2d794f',
 };
 
 export default function RootLayout({ children }) {
@@ -65,7 +65,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="color-scheme" content="light dark" />
-        <meta name="theme-color" content="#6BCB45" />
+        <meta name="theme-color" content="#2d794f" />
         <script dangerouslySetInnerHTML={{ __html: String.raw`(()=> {
           try {
             const root = document.documentElement;
