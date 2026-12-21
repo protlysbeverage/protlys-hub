@@ -9,7 +9,7 @@ export async function GET() {
     display: "standalone",
     display_override: ["window-controls-overlay", "standalone"],
     background_color: "#F7F8F6",
-    theme_color: "#6BCB45",
+    theme_color: "#2d794f",
     orientation: "portrait",    icons: [
       {
         src: "/icon-192.png",
