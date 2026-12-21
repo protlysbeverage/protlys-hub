@@ -1006,3 +1006,10 @@ html.protlys-dark .member-sheet-portal .member-chart-value,
 html.protlys-dark .member-sheet-portal .member-chart-labels strong,
 html.protlys-dark .member-sheet-portal .member-chart-labels span { color:#DDE4DE!important; }
 html.protlys-dark .member-sheet-portal .member-chart-labels .today strong { color:#FFFFFF!important; }
+
+/* Full-width brand mark for route and tab loading fallbacks. */
+.protlys-loader-brand{display:block;width:min(224px,72vw);height:auto;line-height:0;flex:0 0 auto}
+.protlys-loader-brand img{display:block;width:100%;height:auto;object-fit:contain}
+.protlys-loader-logo-dark{display:none!important}
+html.protlys-dark .protlys-loader-logo-light{display:none!important}
+html.protlys-dark .protlys-loader-logo-dark{display:block!important}
