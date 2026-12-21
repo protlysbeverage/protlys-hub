@@ -118,7 +118,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     try{
       const blob=await exportBlob();
       const native=window.ProtlysNative||window.ProtlysAndroid;
-      if(native?.shareImage){
+      if(window.ProtlysNative?.shareImage || window.ProtlysAndroid?.shareImage){
         const encoded=await blobToBase64(blob);
         if(!native.shareImage(encoded,'image/png','Protlys post', 'See this post on Protlys: '+publicUrl(post.id)))throw new Error('Native sharing is unavailable.');
       }else{
@@ -133,7 +133,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     try{
       const blob=await exportBlob();
       const native=window.ProtlysNative||window.ProtlysAndroid;
-      if(native?.saveImage){
+      if(window.ProtlysNative?.saveImage || window.ProtlysAndroid?.saveImage){
         const encoded=await blobToBase64(blob);
         if(!native.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
