@@ -31,7 +31,6 @@ export default function AppShell({ children }) {
     }
   };
   const logoSrc = '/protlys-logo-exact.png';
-  const [darkTheme, setDarkTheme] = useState(false);
   const [chatMode,setChatMode]=useState(false);
   const [overlayOpen,setOverlayOpen]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
@@ -56,17 +55,6 @@ export default function AppShell({ children }) {
   }
   useEffect(()=>{if(!menuOpen)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';const onKey=e=>{if(e.key==='Escape')setMenuOpen(false)};window.addEventListener('keydown',onKey);return()=>{document.body.style.overflow=previous;window.removeEventListener('keydown',onKey)}},[menuOpen]);
   useEffect(()=>{const sync=()=>setChatMode(pathname==='/challenges'&&window.location.hash.startsWith('#group='));sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);const timer=window.setInterval(sync,250);return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);window.clearInterval(timer)}},[pathname]);
-  useEffect(() => {
-    const root = document.documentElement;
-    const sync = () => setDarkTheme(root.dataset.theme === 'dark' || root.classList.contains('protlys-dark'));
-    sync();
-    const observer = new MutationObserver(sync);
-
-    observer.observe(root, { attributes:true, attributeFilter:['class','data-theme'] });
-
-    return () => observer.disconnect();
-  }, []);
-
   const fullscreenRoute = pathname.startsWith('/challenges/new-group') || pathname.startsWith('/challenges/new') || pathname.startsWith('/challenges/join') || pathname.startsWith('/join/');
   if (fullscreenRoute) return <>{children}</>;
 
@@ -311,6 +299,9 @@ export default function AppShell({ children }) {
     .protlys-app .desktop-sidebar { display:none; }
     .protlys-app .brand-link { display:flex!important;align-items:center!important;justify-content:center!important;text-decoration:none!important;position:static!important;left:auto!important;top:auto!important;transform:none!important;z-index:auto!important;width:fit-content!important;max-width:min(60vw,260px)!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important; }
     .protlys-app .brand-link .logo { display:block!important;width:auto!important;height:auto!important;max-width:min(60vw,260px)!important;max-height:54px!important;object-fit:contain!important; }
+    .protlys-app .brand-link .logo-dark { display:none!important; }
+    html.protlys-dark .protlys-app .brand-link .logo-light { display:none!important; }
+    html.protlys-dark .protlys-app .brand-link .logo-dark { display:block!important; }
     .protlys-app .app-header {
       grid-column:2;grid-row:1;position:sticky!important;top:0!important;
       display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
@@ -382,7 +373,7 @@ export default function AppShell({ children }) {
     {!chatMode ? (
       <div className="app-header">
         <ThemeToggle />
-        <Link className="brand-link" href="/" aria-label="Protlys Hub home"><img className="logo" src={darkTheme ? "/protlys-logo-dark.png" : logoSrc} alt="Protlys" width="2000" height="973" /></Link>
+        <Link className="brand-link" href="/" aria-label="Protlys Hub home"><img className="logo logo-light" src={logoSrc} alt="Protlys" width="2000" height="973" /><img className="logo logo-dark" src="/protlys-logo-dark.png" alt="" aria-hidden="true" width="2000" height="973" /></Link>
         <div className="header-actions">
           <button type="button" className="menu-header-button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="protlys-hub-menu" onClick={()=>setMenuOpen(true)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
