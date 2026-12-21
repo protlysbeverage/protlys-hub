@@ -21,7 +21,10 @@ const ProtlysLoaderInner = forwardRef(function ProtlysLoader({ variant = 'mascot
   if (variant === 'button') return <span className={'protlys-loader-button ' + className} role="status"><Cup size={19} /> <span>Posting</span></span>;
   if (variant === 'full') return (
     <main className={'protlys-loader-full ' + className} role="status" aria-live="polite" aria-busy="true">
-      <Cup size={64} />
+      <picture className="protlys-loader-brand" aria-label="Protlys">
+        <img className="protlys-loader-logo-light" src="/protlys-logo-exact.png?v=4" alt="Protlys" />
+        <img className="protlys-loader-logo-dark" src="/protlys-logo-dark.png?v=4" alt="Protlys" />
+      </picture>
       <div className="protlys-loader-track" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={current == null ? undefined : current}>
         <span className={current == null ? 'is-looping' : ''} style={current == null ? undefined : { width: current + '%' }} />
       </div>
