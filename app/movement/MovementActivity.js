@@ -421,9 +421,9 @@ export default function MovementActivity({ days = [], compact = false, title = '
             {recent.map(d => {
               const h = d.steps > 0 ? Math.max(8, Math.round((d.steps / max) * 64)) : 5;
               return <div key={d.key} style={{ flex:1, minWidth:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'flex-end', gap:5 }}>
-                <span className="mono" style={{ fontSize:8, color:'var(--ink-45)', minHeight:10 }}>{d.steps ? (d.steps >= 1000 ? `${Math.round(d.steps / 100) / 10}K` : d.steps) : ''}</span>
-                <div style={{ width:'100%', height:h, background:d.steps ? (d.isToday ? 'var(--green)' : 'var(--green-soft)') : 'var(--line)', borderRadius:6 }} />
-                <span style={{ fontSize:9, color:d.isToday ? 'var(--green-dark)' : 'var(--ink-45)', fontWeight:d.isToday ? 800 : 500 }}>{d.date.toLocaleDateString([], { weekday:'short' })}</span>
+                <span className="mono movement-week-value" style={{ fontSize:8, color:'var(--ink-45)', minHeight:10 }}>{d.steps ? (d.steps >= 1000 ? `${Math.round(d.steps / 100) / 10}K` : d.steps) : ''}</span>
+                <div className={`movement-week-bar ${d.steps > 0 ? 'active' : 'empty'}`} style={{ width:'100%', height:h, background:d.steps ? (d.isToday ? 'var(--green)' : 'var(--green-soft)') : 'var(--line)', borderRadius:6 }} />
+                <span className={`movement-week-day${d.isToday ? ' today' : ''}`} style={{ fontSize:9, color:d.isToday ? 'var(--green-dark)' : 'var(--ink-45)', fontWeight:d.isToday ? 800 : 500 }}>{d.date.toLocaleDateString([], { weekday:'short' })}</span>
               </div>;
             })}
           </div>
@@ -457,7 +457,7 @@ export default function MovementActivity({ days = [], compact = false, title = '
               const isToday = key === todayKey;
               const future = key > todayKey;
               const selectedClass = selectedKey === key ? ' selected' : '';
-              return <button key={key} type="button" className={`movement-calendar-day${selectedClass}`} disabled={future || monthLoading} onClick={(event) => openDay(key,event.currentTarget)} aria-label={future ? `${formatLongDate(key)}, future` : `${formatLongDate(key)}, ${steps.toLocaleString()} steps`} style={{background:active?'var(--green-soft)':'var(--surface)',border:isToday?'2px solid var(--green)':'1px solid var(--line)',color:active?'var(--green-dark)':'var(--ink-45)',fontWeight:active||isToday?800:500,opacity:future?.38:1}}>
+              return <button key={key} type="button" className={`movement-calendar-day${selectedClass}${active ? ' active' : ''}`} disabled={future || monthLoading} onClick={(event) => openDay(key,event.currentTarget)} aria-label={future ? `${formatLongDate(key)}, future` : `${formatLongDate(key)}, ${steps.toLocaleString()} steps`} style={{background:active?'var(--green-soft)':'var(--surface)',border:isToday?'2px solid var(--green)':'1px solid var(--line)',color:active?'var(--green-dark)':'var(--ink-45)',fontWeight:active||isToday?800:500,opacity:future?.38:1}}>
                 {d.getDate()}
               </button>;
             })}

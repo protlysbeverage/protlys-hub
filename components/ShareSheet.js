@@ -14,8 +14,8 @@ function getThemeVars() {
     ink: source.getPropertyValue('--ink').trim() || '#0F2A4A',
     ink70: source.getPropertyValue('--ink-70').trim() || 'rgba(15,42,74,.7)',
     line: source.getPropertyValue('--line').trim() || 'rgba(15,42,74,.12)',
-    green: source.getPropertyValue('--green').trim() || '#2E9E5B',
-    greenDark: source.getPropertyValue('--green-dark').trim() || '#1F7A45',
+    green: source.getPropertyValue('--green').trim() || '#2d794f',
+    greenDark: source.getPropertyValue('--green-dark').trim() || '#2d794f',
     greenSoft: source.getPropertyValue('--green-soft').trim() || '#E4F3EA',
   };
 }
@@ -28,7 +28,7 @@ export default function ShareSheet({
   const [closing, setClosing] = useState(false);
   const [theme, setTheme] = useState(() => ({
     paper:'#EEF4EF', white:'#FFFFFF', ink:'#0F2A4A', ink70:'rgba(15,42,74,.7)',
-    line:'rgba(15,42,74,.12)', green:'#2E9E5B', greenDark:'#1F7A45', greenSoft:'#E4F3EA'
+    line:'rgba(15,42,74,.12)', green:'#2d794f', greenDark:'#2d794f', greenSoft:'#E4F3EA'
   }));
   const sheetRef = useRef(null);
   const returnFocusRef = useRef(null);

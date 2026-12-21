@@ -25,11 +25,11 @@ export default function DesignPreviewPage() {
 
           <div style={{display:'flex',gap:8,overflowX:'auto',padding:'18px 0 10px',scrollbarWidth:'none'}}>
             {themes.map(t=>(
-              <button key={t} onClick={()=>setTheme(t)} aria-pressed={theme===t} style={{flex:'0 0 auto',height:42,padding:'0 16px',borderRadius:21,border:'1px solid '+(theme===t?'#4F9F35':(theme==='Dark'?'#69736B':'#AEB7B0')),background:theme===t?(t==='Light'?'#E9EFE7':'#323A33'):(theme==='Dark'?'#1B201D':'#FFF'),color:theme===t?(t==='Light'?'#111':'#FFF'):(theme==='Dark'?'#FFF':'#111'),fontWeight:850}}>{t}</button>
+              <button key={t} onClick={()=>setTheme(t)} aria-pressed={theme===t} style={{flex:'0 0 auto',height:42,padding:'0 16px',borderRadius:21,border:'1px solid '+(theme===t?'#2d794f':(theme==='Dark'?'#69736B':'#AEB7B0')),background:theme===t?(t==='Light'?'#E9EFE7':'#323A33'):(theme==='Dark'?'#1B201D':'#FFF'),color:theme===t?(t==='Light'?'#111':'#FFF'):(theme==='Dark'?'#FFF':'#111'),fontWeight:850}}>{t}</button>
             ))}
           </div>
 
-          <button style={{width:'100%',height:56,border:0,borderRadius:28,background:'#6BCB45',color:'#111',fontWeight:900,fontSize:14,boxShadow:'0 8px 22px rgba(107,203,69,.2)'}}>Share Dark card</button>
+          <button style={{width:'100%',height:56,border:0,borderRadius:28,background:'#2d794f',color:'#111',fontWeight:900,fontSize:14,boxShadow:'0 8px 22px rgba(45,121,79,.2)'}}>Share Dark card</button>
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginTop:8}}>
             <button style={{height:48,borderRadius:14,border:'1px solid '+(theme==='Dark'?'#69736B':'#8F9A92'),background:theme==='Dark'?'#1B201D':'#FFF',color:theme==='Dark'?'#FFF':'#111',fontWeight:850}}>↓ Save image</button>
             <button style={{height:48,borderRadius:14,border:'1px solid '+(theme==='Dark'?'#69736B':'#8F9A92'),background:theme==='Dark'?'#1B201D':'#FFF',color:theme==='Dark'?'#FFF':'#111',fontWeight:850}}>↗ Copy link</button>
@@ -54,7 +54,7 @@ export default function DesignPreviewPage() {
         </section>
 
         <nav aria-label="Preview navigation" style={{position:'fixed',left:'50%',bottom:0,transform:'translateX(-50%)',width:'min(432px,100vw)',padding:'7px 4px calc(12px + env(safe-area-inset-bottom))',display:'flex',background:theme==='Dark'?'#111412':'#FFF',borderTop:'1px solid '+(theme==='Dark'?'#29302B':'#DDE2DE'),boxShadow:'0 -8px 24px rgba(0,0,0,.08)'}}>
-          {nav.map((n,i)=><div key={n} style={{flex:1,textAlign:'center',fontSize:11,fontWeight:i===4?800:600,color:i===4?'#4F9F35':(theme==='Dark'?'#8A928C':'#727A74'),padding:'7px 2px'}}><div style={{fontSize:18,lineHeight:1,marginBottom:5}}>{['≡','↯','⚑','◫','▦'][i]}</div>{n}</div>)}
+          {nav.map((n,i)=><div key={n} style={{flex:1,textAlign:'center',fontSize:11,fontWeight:i===4?800:600,color:i===4?'#2d794f':(theme==='Dark'?'#8A928C':'#727A74'),padding:'7px 2px'}}><div style={{fontSize:18,lineHeight:1,marginBottom:5}}>{['≡','↯','⚑','◫','▦'][i]}</div>{n}</div>)}
         </nav>
       </div>
     </main>

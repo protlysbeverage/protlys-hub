@@ -100,7 +100,7 @@ export default function InviteClient() {
           <button type="button" onClick={copyLink} disabled={!inviteUrl || loading} aria-live="polite" style={{width:'100%',height:44,minHeight:44,border:'1.5px solid var(--green-dark)',borderRadius:999,background:'transparent',color:'var(--green-dark)',fontSize:13,fontWeight:850,cursor:inviteUrl?'pointer':'not-allowed',opacity:inviteUrl?1:.55}}>
             {copied ? '✓  Link copied' : 'Copy link'}
           </button>
-          <button type="button" onClick={shareWhatsApp} disabled={!inviteUrl || loading} style={{width:'100%',height:44,minHeight:44,border:'1px solid var(--green-dark)',borderRadius:999,background:'#6BCB45',color:'#111',fontSize:13,fontWeight:900,cursor:inviteUrl?'pointer':'not-allowed',opacity:inviteUrl?1:.55}}>
+          <button type="button" onClick={shareWhatsApp} disabled={!inviteUrl || loading} style={{width:'100%',height:44,minHeight:44,border:'1px solid var(--green-dark)',borderRadius:999,background:'#2d794f',color:'#FFFFFF',fontSize:13,fontWeight:900,cursor:inviteUrl?'pointer':'not-allowed',opacity:inviteUrl?1:.55}}>
             Share on WhatsApp
           </button>
         </div>

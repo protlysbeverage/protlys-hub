@@ -35,6 +35,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
   const [cardHeight,setCardHeight]=useState(0);
   const previewRef=useRef(null);
   const cardRef=useRef(null);
+  const exportCacheRef=useRef(null);
 
   useEffect(()=>setMounted(true),[]);
   useEffect(()=>{
@@ -72,6 +73,8 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
   const scale=typeof window==='undefined'?1:Math.max(0.3,Math.min(1,(window.innerWidth-32)/360,availableHeight()/(Math.max(cardHeight,1))));
   
   async function exportBlob(){
+    const cacheKey=String(post?.id||'')+'|'+theme+'|'+cardHeight;
+    if(exportCacheRef.current?.key===cacheKey)return exportCacheRef.current.blob;
     const source=cardRef.current?.querySelector('[data-protlys-post-card="true"]');
     if(!source)throw new Error('Post card is not mounted.');
     const holder=document.createElement('div');
@@ -85,9 +88,18 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       const height=Math.min(1600,Math.max(1,measured));
       const rendered=await toBlob(clone,{cacheBust:true,pixelRatio:3,width:360,height,style:{width:'360px',transform:'none'}});
       if(!rendered)throw new Error('PNG export returned an empty image.');
-      return rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
+      const png=rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
+      exportCacheRef.current={key:cacheKey,blob:png};
+      return png;
     }finally{holder.remove()}
   }
+  useEffect(()=>{
+    if(!open||!assets.qr||!cardHeight)return;
+    let cancelled=false;
+    const frame=requestAnimationFrame(()=>{if(!cancelled)exportBlob().catch(error=>console.error('[Protlys Post Share] pre-render failed',error));});
+    return()=>{cancelled=true;cancelAnimationFrame(frame)};
+  },[open,theme,assets,cardHeight,post?.id]);
+
   async function blobToBase64(blob) {
     return await new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -105,9 +117,10 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     if(busy)return;setBusy(true);setMessage('');
     try{
       const blob=await exportBlob();
-      if(window.ProtlysNative?.shareImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(window.ProtlysNative?.shareImage || window.ProtlysAndroid?.shareImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.shareImage(encoded,'image/png','Protlys post', 'See this post on Protlys: '+publicUrl(post.id)))throw new Error('Native sharing is unavailable.');
+        if(!native.shareImage(encoded,'image/png','Protlys post', 'See this post on Protlys: '+publicUrl(post.id)))throw new Error('Native sharing is unavailable.');
       }else{
         const file=new File([blob],'protlys-post-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})))await navigator.share({files:[file],title:'Protlys post',text:'See this post on Protlys.',url:publicUrl(post.id)});
@@ -119,9 +132,10 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     if(busy)return;setBusy(true);setMessage('');
     try{
       const blob=await exportBlob();
-      if(window.ProtlysNative?.saveImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(window.ProtlysNative?.saveImage || window.ProtlysAndroid?.saveImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
+        if(!native.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
       }else{
         const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);setMessage('Image saved.');
@@ -171,13 +185,13 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       </div>
 
       <div style={{height:116,flex:'0 0 116px',display:'flex',flexDirection:'column',justifyContent:'flex-end',gap:8,position:'relative',zIndex:20,background:themeIsDark?'#121513':'#F7F8F6'}}>
-        <button type="button" onClick={share} disabled={busy||!assets.qr} style={{height:56,border:0,borderRadius:28,background:'#6BCB45',color:'#111',fontSize:14,fontWeight:900,opacity:(busy||!assets.qr)?.6:1}}>{busy?'Preparing…':'Share card'}</button>
+        <button type="button" onClick={share} disabled={busy||!assets.qr} style={{height:56,border:0,borderRadius:28,background:'#2d794f',color:'#FFFFFF',fontSize:14,fontWeight:900,opacity:(busy||!assets.qr)?.6:1}}>{busy?'Creating…':'Share card'}</button>
         <div style={{height:44,display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
           <button type="button" onClick={save} disabled={busy} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Save image</button>
           <button type="button" onClick={copyLink} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Copy link</button>
         </div>
       </div>
-      {message&&<div role="status" style={{position:'absolute',left:16,right:16,bottom:'calc(124px + env(safe-area-inset-bottom))',textAlign:'center',fontSize:11,fontWeight:800,color:'#6BCB45',pointerEvents:'none'}}>{message}</div>}
+      {message&&<div role="status" style={{position:'absolute',left:16,right:16,bottom:'calc(124px + env(safe-area-inset-bottom))',textAlign:'center',fontSize:11,fontWeight:800,color:'#2d794f',pointerEvents:'none'}}>{message}</div>}
     </section>
   </div>,document.body);
 }
