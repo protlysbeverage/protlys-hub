@@ -7,16 +7,16 @@ html.protlys-dark .protlys-app {
   --ink:#F7F8F6;
   --ink-70:rgba(247,248,246,.72);
   --ink-45:rgba(154,161,154,.72);
-  --ink-20:rgba(41,45,41,1);
+  --ink-20:#292D29;
   --paper:#0D0F0E;
   --white:#151815;
   --green:#6BCB45;
   --green-dark:#6BCB45;
-  --green-soft:color-mix(in srgb,#6BCB45 16%,#151815);
+  --green-soft:#151815;
   --blue-soft:#202C45;
   --berry-soft:#43242D;
-  --drink-soft:color-mix(in srgb,#6BCB45 16%,#151815);
-  --line:rgba(242,246,242,.13);
+  --drink-soft:#151815;
+  --line:#292D29;
   color:var(--ink)!important;
   background:var(--paper)!important;
 }
@@ -260,3 +260,14 @@ html.protlys-dark .protlys-app input {
   color:var(--ink)!important;
   caret-color:var(--green)!important;
 }
+
+
+/* Dark theme surfaces, borders and disabled actions use the Protlys palette exactly. */
+html.protlys-dark .protlys-app .btn-primary:disabled,
+html.protlys-dark .protlys-app button.btn-primary:disabled {
+  background:#151815!important;color:#9AA19A!important;border:1px solid #292D29!important;
+  box-shadow:none!important;opacity:1!important;cursor:not-allowed!important;
+}
+html.protlys-dark .protlys-app .movement-stat-tile,
+html.protlys-dark .protlys-app .movement-streak-tile {background:#151815!important;border-color:#292D29!important;}
+html.protlys-dark .protlys-cup-outline {filter:brightness(0) invert(1);}
