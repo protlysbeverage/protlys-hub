@@ -166,11 +166,11 @@ export default function CalculatorClient({ savedTarget, profile }) {
       </section>}
       {calculatorState==='done'&&result&&<div>
         <div className="hr-tight"/>
-        <section className="section-card" style={{marginTop:20,border:'2px solid var(--green, #2E9E5B)'}}>
+        <section className="section-card" style={{marginTop:20,border:'2px solid var(--green, #2d794f)'}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10}}><span className="eyebrow" style={{marginBottom:0}}>Your daily protein target</span><TargetShareButton target={result.target} activity={activityLabel(result.activity)} goal={GOALS.find(g=>g.id===goal)?.label} profile={profile}/></div>
           <div style={{display:'flex',alignItems:'baseline',gap:8,marginTop:6}}><span className="mono motion-count" style={{fontSize:52,fontWeight:700,lineHeight:1,fontVariantNumeric:'tabular-nums'}}>{displayTarget}</span><span style={{fontSize:18,fontWeight:700,opacity:.5}}>g / day</span></div>
           <p className="subhead" style={{margin:'8px 0 14px'}}>Based on your weight, activity and goal: {Number.isInteger(result.weight)?result.weight:result.weight.toFixed(1)}kg · {result.goal}g/kg · {activityLabel(result.activity)} activity.</p>
-          <div style={{height:8,background:'var(--line,rgba(15,42,74,.12))',borderRadius:999,overflow:'hidden'}}><div style={{height:'100%',width:`${result.pct}%`,background:'var(--green, #2E9E5B)',borderRadius:999}}/></div>
+          <div style={{height:8,background:'var(--line,rgba(15,42,74,.12))',borderRadius:999,overflow:'hidden'}}><div style={{height:'100%',width:`${result.pct}%`,background:'var(--green, #2d794f)',borderRadius:999}}/></div>
           <div style={{display:'flex',justifyContent:'space-between',fontSize:10,opacity:.55,marginTop:5}}><span>0.8g/kg</span><span>2.2g/kg</span></div>
         </section>
         <div style={{marginTop:10,fontSize:11,color:'var(--ink-70)',lineHeight:1.45}}>
