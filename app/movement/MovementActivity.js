@@ -372,7 +372,7 @@ export default function MovementActivity({ days = [], compact = false, title = '
         .movement-sheet-big{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.035em;color:var(--ink);}
         .movement-sheet-sub{font-size:11.5px;color:var(--ink-45);margin-top:7px;}
         .movement-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-        .movement-stat-tile{min-width:0;padding:11px 10px;background:var(--green-soft);border-radius:12px;box-sizing:border-box;}
+        .movement-stat-tile{min-width:0;padding:11px 10px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-sizing:border-box;}
         .movement-stat-label{font-size:9.5px;font-weight:800;color:var(--ink-45);text-transform:uppercase;letter-spacing:.65px;}
         .movement-stat-value{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
         .movement-stat-meta{font-size:9.5px;color:var(--ink-45);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -428,9 +428,9 @@ export default function MovementActivity({ days = [], compact = false, title = '
             })}
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:8, marginTop:10 }}>
-            <div style={{ padding:'9px 10px', background:'var(--green-soft)', borderRadius:11 }}><div className="t">Days active</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>{recent.filter(d => d.steps > 0).length}/7</div></div>
-            <div style={{ padding:'9px 10px', background:'var(--green-soft)', borderRadius:11 }}><div className="t">Distance</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>{distanceForSteps(recentTotal).toFixed(1)} km</div></div>
-            <div style={{ padding:'9px 10px', background:'var(--green-soft)', borderRadius:11 }}><div className="t">Calories</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>≈ {recentCalories}</div></div>
+            <div style={{ padding:'9px 10px', background:'var(--white)', border:'1px solid var(--line)', borderRadius:11 }}><div className="t">Days active</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>{recent.filter(d => d.steps > 0).length}/7</div></div>
+            <div style={{ padding:'9px 10px', background:'var(--white)', border:'1px solid var(--line)', borderRadius:11 }}><div className="t">Distance</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>{distanceForSteps(recentTotal).toFixed(1)} km</div></div>
+            <div style={{ padding:'9px 10px', background:'var(--white)', border:'1px solid var(--line)', borderRadius:11 }}><div className="t">Calories</div><div className="mono" style={{ fontSize:17, fontWeight:800 }}>≈ {recentCalories}</div></div>
           </div>
         </>
       ) : (
