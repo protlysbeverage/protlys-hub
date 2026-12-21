@@ -1,23 +1,16 @@
 'use client';
 
-import { forwardRef, memo, useEffect, useId, useImperativeHandle, useState } from 'react';
+import { forwardRef, memo, useEffect, useImperativeHandle, useState } from 'react';
 
+// Pixel-exact glass layers extracted from the official Protlys logo during the asset workflow.
 const Cup = memo(function Cup({ progress = null, size = 76, className = '' }) {
-  const id = useId().replace(/:/g, '');
-  const clipId = 'protlys-cup-' + id;
-  const level = progress == null ? 0 : Math.max(0, Math.min(100, Number(progress) || 0));
+  const level = progress == null ? null : Math.max(0, Math.min(100, Number(progress) || 0));
+  const fillStyle = level == null ? undefined : { clipPath: `inset(${100 - level}% 0 0 0)` };
   return (
-    <svg className={className} width={size} height={size * 1.08} viewBox="0 0 88 96" role="img" aria-label="Protlys cup">
-      <defs><clipPath id={clipId}><path d="M15 10h47v55c0 12-8 20-20 20H35c-12 0-20-8-20-20z" /></clipPath></defs>
-      <path d="M62 25h8c10 0 13 7 13 15s-5 16-15 16h-7" fill="none" stroke="var(--protlys-text)" strokeWidth="7" strokeLinecap="round" />
-      <path d="M15 10h47v55c0 12-8 20-20 20H35c-12 0-20-8-20-20z" fill="var(--protlys-surface)" stroke="var(--protlys-text)" strokeWidth="5" strokeLinejoin="round" />
-      <g clipPath={`url(#${clipId})`}>
-        <rect x="13" y={progress == null ? 10 : 85 - (level * .72)} width="52" height={progress == null ? 77 : level * .72 + 2} fill="var(--protlys-cup-green)" className={progress == null ? 'protlys-cup-liquid' : ''} />
-        {progress == null ? <path d="M13 45q7-4 14 0t14 0t14 0t14 0" fill="none" stroke="var(--protlys-cup-green)" strokeWidth="3" className="protlys-cup-wave" /> : null}
-      </g>
-      <path d="M15 10h47v55c0 12-8 20-20 20H35c-12 0-20-8-20-20z" fill="none" stroke="var(--protlys-text)" strokeWidth="5" strokeLinejoin="round" />
-      <text x="38.5" y="59" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="43" fontWeight="900" fill="var(--protlys-text)">P</text>
-    </svg>
+    <span className={'protlys-cup-art ' + className} style={{ width: size, height: size * 1.32 }} role="img" aria-label="Protlys glass">
+      <img className={'protlys-cup-fill' + (level == null ? ' is-animated' : '')} src="/protlys-glass-fill.png" alt="" draggable="false" style={fillStyle} />
+      <img className="protlys-cup-outline" src="/protlys-glass-outline.png" alt="" draggable="false" />
+    </span>
   );
 });
 
