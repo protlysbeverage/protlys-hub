@@ -10,8 +10,8 @@ html.protlys-dark .protlys-app {
   --ink-20:rgba(41,45,41,1);
   --paper:#0D0F0E;
   --white:#151815;
-  --green:#6BCB45;
-  --green-dark:#6BCB45;
+  --green:#2d794f;
+  --green-dark:#2d794f;
   --green-soft:#151815;
   --blue-soft:#202C45;
   --berry-soft:#43242D;
@@ -95,12 +95,12 @@ html.protlys-dark .protlys-app .pill-opt:not(.active):not([aria-pressed='true'])
 html.protlys-dark .protlys-app .pill-opt.active,
 html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] {
   background:var(--green)!important;
-  color:#08110C!important;
+  color:#FFFFFF!important;
   border-color:var(--green)!important;
-  box-shadow:0 0 0 1px rgba(107,203,69,.22),0 4px 14px rgba(107,203,69,.16)!important;
+  box-shadow:0 0 0 1px rgba(45,121,79,.22),0 4px 14px rgba(45,121,79,.16)!important;
 }
 html.protlys-dark .protlys-app .pill-opt.active small,
-html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] small { color:#08110C!important;opacity:.72!important; }
+html.protlys-dark .protlys-app .pill-opt[aria-pressed='true'] small { color:#FFFFFF!important;opacity:.72!important; }
 
 html.protlys-dark .protlys-app button[style*="background:'white'"],
 html.protlys-dark .protlys-app button[style*="background: 'white'"],
@@ -151,11 +151,11 @@ html.protlys-dark .protlys-app .sidebar-brand img {
   transition:transform .15s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
 }
 .theme-toggle:hover { transform:translateY(-1px); }
-.theme-toggle:focus-visible { outline:3px solid rgba(85,201,125,.45);outline-offset:2px; }
+.theme-toggle:focus-visible { outline:3px solid rgba(45,121,79,.45);outline-offset:2px; }
 .theme-toggle-icon { width:20px;height:20px;display:flex;align-items:center;justify-content:center; }
 .theme-toggle svg { width:20px;height:20px;display:block; }
 .theme-toggle.is-light { background:var(--protlys-surface);color:var(--protlys-text);border-color:var(--protlys-text); }
-.theme-toggle.is-dark { background:var(--protlys-surface);color:#6BCB45;border-color:#6BCB45;box-shadow:0 2px 12px rgba(0,0,0,.28); }
+.theme-toggle.is-dark { background:var(--protlys-surface);color:#2d794f;border-color:#2d794f;box-shadow:0 2px 12px rgba(0,0,0,.28); }
 
 @media (min-width:900px) {
   html.protlys-dark .protlys-app { background:#090C0A!important; }
@@ -245,7 +245,7 @@ html.protlys-dark .protlys-app .calculator-option[aria-pressed="true"] small {
 }
 html.protlys-dark .protlys-app .option-check {
   background:var(--green)!important;
-  color:#08110C!important;
+  color:#FFFFFF!important;
 }
 html.protlys-dark .protlys-app .btn-secondary {
   background:transparent;
@@ -253,7 +253,7 @@ html.protlys-dark .protlys-app .btn-secondary {
 }
 html.protlys-dark .protlys-app .btn-secondary[style*="background:var(--green)"] {
   background:var(--green)!important;
-  color:#08110C!important;
+  color:#FFFFFF!important;
 }
 html.protlys-dark .protlys-app .field-input,
 html.protlys-dark .protlys-app input {
@@ -281,4 +281,4 @@ html.protlys-dark .protlys-app .btn-primary[aria-disabled="true"] {
 html.protlys-dark .protlys-cup-outline {filter:brightness(0) invert(1);}
 html.protlys-dark [style*="#1B211C"],html.protlys-dark [style*="#202520"],html.protlys-dark [style*="#232924"],html.protlys-dark [style*="#323A33"]{background-color:#151815!important;}
 html.protlys-dark [style*="#D7DDD8"],html.protlys-dark [style*="#AEB7B0"],html.protlys-dark [style*="#465047"],html.protlys-dark [style*="rgba(255,255,255,.15)"]{border-color:#292D29!important;}
-html.protlys-dark [style*="#4F9F35"],html.protlys-dark [style*="#347626"],html.protlys-dark [style*="#8DDE70"],html.protlys-dark [style*="#2E9E5B"],html.protlys-dark [style*="#1F7A45"]{color:#6BCB45!important;border-color:#6BCB45!important;}
+html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"]{color:#2d794f!important;border-color:#2d794f!important;}
