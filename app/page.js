@@ -81,7 +81,7 @@ export default function HomePage() {
           <a href="#faqs" style={{ color: 'inherit', textDecoration: 'none' }}>FAQs</a>
           <Link href="/calculator" style={{ color: 'inherit', textDecoration: 'none' }}>Protein calculator</Link>
           <Link href="/login" style={{ color: 'inherit', textDecoration: 'none' }}>Log in</Link>
-          <Link href="/signup" style={{ background: '#6BCB45', color: '#10200F', padding: '11px 17px', borderRadius: 999, textDecoration: 'none' }}>Join Protlys</Link>
+          <Link href="/signup" style={{ background: '#2d794f', color: '#FFFFFF', padding: '11px 17px', borderRadius: 999, textDecoration: 'none' }}>Join Protlys</Link>
         </nav>
       </header>
 
@@ -91,7 +91,7 @@ export default function HomePage() {
           <h1 style={{ fontSize: 'clamp(40px,7vw,68px)', lineHeight: 1.04, letterSpacing: '-2.8px', margin: '0 0 22px', maxWidth: 720 }}>Move more. Fuel better. Keep going.</h1>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: '#526052', maxWidth: 650, margin: '0 0 28px' }}>Protlys Hub brings your daily movement, protein targets and community challenges into one place. Set a target, see your progress and build habits alongside other people.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Link href="/signup" style={{ background: '#6BCB45', color: '#10200F', borderRadius: 999, padding: '15px 23px', fontWeight: 800, textDecoration: 'none' }}>Create your account</Link>
+            <Link href="/signup" style={{ background: '#2d794f', color: '#FFFFFF', borderRadius: 999, padding: '15px 23px', fontWeight: 800, textDecoration: 'none' }}>Create your account</Link>
             <Link href="/login" style={{ border: '1px solid #C9D3C6', color: '#172019', borderRadius: 999, padding: '15px 23px', fontWeight: 800, textDecoration: 'none' }}>Log in</Link>
           </div>
           <p style={{ marginTop: 16, fontSize: 12, color: '#718071' }}>For adults aged 18 and over.</p>
@@ -139,7 +139,7 @@ export default function HomePage() {
       <section style={{ background: '#101810', color: '#F7F8F6', padding: '48px 24px', textAlign: 'center' }}>
         <h2 style={{ margin: '0 0 12px', fontSize: 'clamp(26px,4vw,38px)' }}>Make your next good day easier to repeat.</h2>
         <p style={{ margin: '0 auto 22px', maxWidth: 600, color: '#B7C3B4', lineHeight: 1.7 }}>Start with a movement goal, set a protein goal and find a challenge that keeps you moving.</p>
-        <Link href="/signup" style={{ display: 'inline-block', background: '#6BCB45', color: '#10200F', borderRadius: 999, padding: '14px 22px', fontWeight: 800, textDecoration: 'none' }}>Join Protlys Hub</Link>
+        <Link href="/signup" style={{ display: 'inline-block', background: '#2d794f', color: '#FFFFFF', borderRadius: 999, padding: '14px 22px', fontWeight: 800, textDecoration: 'none' }}>Join Protlys Hub</Link>
       </section>
 
       <footer style={{ maxWidth: 1120, margin: '0 auto', padding: '26px 24px 40px', display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', color: '#637061', fontSize: 13 }}>
@@ -148,7 +148,7 @@ export default function HomePage() {
           <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/delete-account">Delete account</Link><Link href="/login">Log in</Link>
         </nav>
       </footer>
-      <style>{'header nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}main a:focus-visible,main summary:focus-visible{outline:3px solid #4F9F35;outline-offset:3px;border-radius:8px}main summary{min-height:44px;display:flex;align-items:center}@media(max-width:700px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between;font-size:13px!important}header nav a[href="#how-it-works"],header nav a[href="#faqs"]{display:none}main section:first-of-type{grid-template-columns:1fr!important;padding-top:48px!important}main section:first-of-type aside{max-width:520px}}'}</style>
+      <style>{'header nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}main a:focus-visible,main summary:focus-visible{outline:3px solid #2d794f;outline-offset:3px;border-radius:8px}main summary{min-height:44px;display:flex;align-items:center}@media(max-width:700px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between;font-size:13px!important}header nav a[href="#how-it-works"],header nav a[href="#faqs"]{display:none}main section:first-of-type{grid-template-columns:1fr!important;padding-top:48px!important}main section:first-of-type aside{max-width:520px}}'}</style>
     </main>
   );
 }
