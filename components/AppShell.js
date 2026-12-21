@@ -302,6 +302,9 @@ export default function AppShell({ children }) {
     .protlys-app .brand-link .logo-dark { display:none!important; }
     html.protlys-dark .protlys-app .brand-link .logo-light { display:none!important; }
     html.protlys-dark .protlys-app .brand-link .logo-dark { display:block!important; }
+    .protlys-app .sidebar-brand .logo-dark { display:none!important; }
+    html.protlys-dark .protlys-app .sidebar-brand .logo-light { display:none!important; }
+    html.protlys-dark .protlys-app .sidebar-brand .logo-dark { display:block!important; }
     .protlys-app .app-header {
       grid-column:2;grid-row:1;position:sticky!important;top:0!important;
       display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
