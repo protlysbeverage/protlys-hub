@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const LOOKS = {
-  dark: { bg:'#232924', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(255,255,255,.35)', glow:true },
+  dark: { bg:'#232924', text:'#FFFFFF', muted:'rgba(255,255,255,.84)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'#68756D', future:'rgba(255,255,255,.35)', glow:true },
   light:{ bg:'#F7F8F6', text:'#111111', muted:'rgba(17,17,17,.58)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(17,17,17,.35)', glow:false },
-  surface:{ bg:'#323A33', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(255,255,255,.35)', glow:true },
+  surface:{ bg:'#323A33', text:'#FFFFFF', muted:'rgba(255,255,255,.84)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'#68756D', future:'rgba(255,255,255,.35)', glow:true },
 };
 
 const TYPE_BY_METRIC={steps_today:'steps',this_week:'steps',distance:'dist',movement_days:'days',current_streak:'cstreak',best_streak:'streak',movement_calendar:'cal',lifetime_steps:'life',protein_today:'ptoday',protein_target:'ptarget'};
@@ -92,7 +92,7 @@ function WeeklyBars({days=[],distance=false,look}){
       const value=values[i], h=value?Math.max(8,Math.round(value/max*108)):4;
       return <div key={day?.key||i} style={{width:36,height:220,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-end',gap:5}}>
         <span style={{fontSize:8,fontWeight:800,color:look.text,whiteSpace:'nowrap'}}>{distance?value.toFixed(1):value.toLocaleString()}</span>
-        <div style={{width:36,height:h,borderRadius:5,background:value===best&&best>0?look.accent:look.dim,border:day?.isToday?'2px solid '+look.text:'none',boxSizing:'border-box'}}/>
+        <div style={{width:36,height:h,borderRadius:5,background:value===best&&best>0?look.accent:look.dim,border:value===best&&best>0?'2px solid '+look.text:'none',boxSizing:'border-box'}}/>
         <span style={{fontSize:8,fontWeight:day?.isToday?800:600,color:day?.isToday?look.accent:look.muted}}>{new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',weekday:'short'}).format(dateFromKey(day.key)).slice(0,1)}</span>
       </div>;
     })}
