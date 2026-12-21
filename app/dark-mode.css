@@ -271,3 +271,19 @@ html.protlys-dark .protlys-app button.btn-primary:disabled {
 html.protlys-dark .protlys-app .movement-stat-tile,
 html.protlys-dark .protlys-app .movement-streak-tile {background:#151815!important;border-color:#292D29!important;}
 html.protlys-dark .protlys-cup-outline {filter:brightness(0) invert(1);}
+
+
+/* Keep hard-coded portal and sheet surfaces on the same dark palette. */
+html.protlys-dark [style*="#1B211C"],
+html.protlys-dark [style*="#202520"],
+html.protlys-dark [style*="#232924"],
+html.protlys-dark [style*="#323A33"] { background-color:#151815!important; }
+html.protlys-dark [style*="#D7DDD8"],
+html.protlys-dark [style*="#AEB7B0"],
+html.protlys-dark [style*="#465047"],
+html.protlys-dark [style*="rgba(255,255,255,.15)"] { border-color:#292D29!important; }
+html.protlys-dark [style*="#4F9F35"],
+html.protlys-dark [style*="#347626"],
+html.protlys-dark [style*="#8DDE70"],
+html.protlys-dark [style*="#2E9E5B"],
+html.protlys-dark [style*="#1F7A45"] { color:#6BCB45!important; border-color:#6BCB45!important; }
