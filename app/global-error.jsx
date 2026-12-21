@@ -30,7 +30,7 @@ export default function GlobalError({ error, reset }) {
         <main style={{ width: "min(100%, 420px)", padding: 26, borderRadius: 20, background: "#fff", border: "1px solid #D9DDD8" }}>
           <h1 style={{ fontSize: 21, margin: "0 0 8px" }}>Something went wrong</h1>
           <p style={{ color: "#62685f", fontSize: 14, lineHeight: 1.5, margin: "0 0 16px" }}>The app encountered an error. Your account and saved progress have not been cleared.</p>
-          <button onClick={() => reset()} style={{ border: 0, borderRadius: 999, padding: "11px 20px", background: "#6BCB45", color: "#111", fontWeight: 800, cursor: "pointer" }}>Retry</button>
+          <button onClick={() => reset()} style={{ border: 0, borderRadius: 999, padding: "11px 20px", background: "#2d794f", color: "#FFFFFF", fontWeight: 800, cursor: "pointer" }}>Retry</button>
           <details style={{ marginTop: 18, borderTop: "1px solid #D9DDD8", paddingTop: 12 }}>
             <summary style={{ cursor: "pointer", fontWeight: 700 }}>Details</summary>
             <p style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Error message</p>
