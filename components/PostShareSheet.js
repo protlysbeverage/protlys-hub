@@ -157,7 +157,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     <section role="dialog" aria-modal="true" aria-label="Share post" style={{position:'absolute',inset:0,height:'100dvh',padding:'max(env(safe-area-inset-top),10px) 16px calc(8px + env(safe-area-inset-bottom))',boxSizing:'border-box',background:themeIsDark?'#121513':'#F7F8F6',color:themeIsDark?'#fff':'#111',display:'flex',flexDirection:'column',overflow:'hidden'}}>
       <div style={{height:52,flex:'0 0 52px',display:'flex',alignItems:'center',justifyContent:'space-between',position:'relative',zIndex:20}}>
         <div style={{fontSize:18,fontWeight:900,lineHeight:1.2}}>Share post</div>
-        <button type="button" onClick={onClose} aria-label="Close share sheet" style={{width:44,height:44,minWidth:44,padding:0,border:'1px solid '+(themeIsDark?'#465047':'#AEB7B0'),borderRadius:'50%',background:themeIsDark?'#202520':'#111',color:'#fff',fontSize:22,fontWeight:800,lineHeight:1,display:'grid',placeItems:'center'}}><span aria-hidden="true" style={{display:'block',lineHeight:1,margin:0}}>×</span></button>
+        <button type="button" onClick={onClose} aria-label="Close share sheet" style={{width:44,height:44,minWidth:44,padding:0,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:'50%',background:themeIsDark?'#151815':'#111',color:'#fff',fontSize:22,fontWeight:800,lineHeight:1,display:'grid',placeItems:'center'}}><span aria-hidden="true" style={{display:'block',lineHeight:1,margin:0}}>×</span></button>
       </div>
 
       <div style={{flex:'1 1 auto',minHeight:0,display:'flex',alignItems:'center',justifyContent:'center',overflow:'auto',padding:'4px 0 8px',position:'relative',zIndex:1}}>
@@ -175,8 +175,8 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       <div style={{height:116,flex:'0 0 116px',display:'flex',flexDirection:'column',justifyContent:'flex-end',gap:8,position:'relative',zIndex:20,background:themeIsDark?'#121513':'#F7F8F6'}}>
         <button type="button" onClick={share} disabled={busy||!assets.qr} style={{height:56,border:0,borderRadius:28,background:'#6BCB45',color:'#111',fontSize:14,fontWeight:900,opacity:(busy||!assets.qr)?.6:1}}>{busy?'Preparing…':'Share card'}</button>
         <div style={{height:44,display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
-          <button type="button" onClick={save} disabled={busy} style={{height:44,border:'1px solid '+(themeIsDark?'#465047':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#202520':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Save image</button>
-          <button type="button" onClick={copyLink} style={{height:44,border:'1px solid '+(themeIsDark?'#465047':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#202520':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Copy link</button>
+          <button type="button" onClick={save} disabled={busy} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Save image</button>
+          <button type="button" onClick={copyLink} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Copy link</button>
         </div>
       </div>
       {message&&<div role="status" style={{position:'absolute',left:16,right:16,bottom:'calc(124px + env(safe-area-inset-bottom))',textAlign:'center',fontSize:11,fontWeight:800,color:'#4F9F35',pointerEvents:'none'}}>{message}</div>}
