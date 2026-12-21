@@ -12,11 +12,11 @@ html.protlys-dark .protlys-app {
   --white:#151815;
   --green:#6BCB45;
   --green-dark:#6BCB45;
-  --green-soft:color-mix(in srgb,#6BCB45 16%,#151815);
+  --green-soft:#151815;
   --blue-soft:#202C45;
   --berry-soft:#43242D;
-  --drink-soft:color-mix(in srgb,#6BCB45 16%,#151815);
-  --line:rgba(242,246,242,.13);
+  --drink-soft:#151815;
+  --line:#292D29;
   color:var(--ink)!important;
   background:var(--paper)!important;
 }
@@ -259,4 +259,20 @@ html.protlys-dark .protlys-app .field-input,
 html.protlys-dark .protlys-app input {
   color:var(--ink)!important;
   caret-color:var(--green)!important;
+}
+
+
+/* Dark surfaces use Protlys neutral charcoal; green is reserved for accents. */
+html.protlys-dark .protlys-app .movement-stat-tile,
+html.protlys-dark .protlys-app .movement-metric-tile {
+  background:#151815!important;
+  border:1px solid #292D29!important;
+}
+html.protlys-dark .protlys-app .btn-primary:disabled,
+html.protlys-dark .protlys-app .btn-primary[aria-disabled="true"] {
+  background:#292D29!important;
+  color:#9AA19A!important;
+  border:1px solid #292D29!important;
+  opacity:1!important;
+  box-shadow:none!important;
 }
