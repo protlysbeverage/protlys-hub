@@ -30,7 +30,7 @@ function computeScale(cardWidth=360,cardHeight=640,availableWidth,availableHeigh
   const h=(height-20)/cardHeight;
   return Math.max(0.35,Math.min(1.2,w,h));
 }
-function idle(fn){if(typeof window==='undefined')return()=>{};if('requestIdleCallback'in window){const id=window.requestIdleCallback(fn,{timeout:500});return()=>window.cancelIdleCallback?.(id)}const id=window.setTimeout(fn,120);return()=>window.clearTimeout(id)}
+function idle(fn){if(typeof window==='undefined')return()=>{};if('requestIdleCallback'in window){const id=window.requestIdleCallback(fn,{timeout:120});return()=>window.cancelIdleCallback?.(id)}const id=window.setTimeout(fn,16);return()=>window.clearTimeout(id)}
 
 export class ShareSheetErrorBoundary extends Component{
   constructor(props){super(props);this.state={error:null}}
@@ -176,9 +176,10 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
     setBusy(true);setMessage('');
     try{
       const blob=await createExportBlob(selected);
-      if(window.ProtlysNative?.shareImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(native?.shareImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.shareImage(encoded,'image/png','My Protlys progress',publicShareUrl(shareData.metric,shareData)))throw new Error('Native sharing is unavailable.');
+        if(!native.shareImage(encoded,'image/png','My Protlys progress',publicShareUrl(shareData.metric,shareData)))throw new Error('Native sharing is unavailable.');
       }else{
         const file=new File([blob],'protlys-share-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'My Protlys progress'})}
@@ -191,9 +192,10 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
     setBusy(true);setMessage('');
     try{
       const blob=await createExportBlob(selected);
-      if(window.ProtlysNative?.saveImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(native?.saveImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.saveImage(encoded,'protlys-share-card.png','image/png'))throw new Error('Native image saving is unavailable.');
+        if(!native.saveImage(encoded,'protlys-share-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
       }else{
         const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setMessage('Image saved.');
@@ -221,7 +223,7 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
             {lookOptions.map(look=><button key={look} type="button" aria-pressed={selected===look} onPointerUp={e=>{e.stopPropagation();setSelected(look)}} style={{height:42,minWidth:82,padding:'0 14px',border:'1px solid '+(selected===look?'#2d794f':'#D7DDD8'),borderRadius:21,background:selected===look?(look==='light'?'#E9EFE7':'#151815'):'#FFFFFF',color:selected===look?(look==='light'?'#111111':'#FFFFFF'):'#111111',fontSize:12,fontWeight:800}}>{labels[look]}</button>)}
           </div>
           <div style={{height:actionHeight,flex:'0 0 '+actionHeight+'px',display:'flex',flexDirection:'column',justifyContent:'flex-end',gap:8,paddingTop:8}}>
-            <button type="button" onClick={share} disabled={busy||!assets[selected]||!assets.qr||!shareData.hasData} style={{height:56,flex:'0 0 56px',border:0,borderRadius:28,background:'#2d794f',color:'#FFFFFF',fontSize:14,fontWeight:900,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:9,opacity:(busy||!assets[selected]||!assets.qr||!shareData.hasData)?.55:1}}>{busy?'Preparing…':<><ShareGlyph/>Share {labels[selected]} card</>}</button>
+            <button type="button" onClick={share} disabled={busy||!assets[selected]||!assets.qr||!shareData.hasData} style={{height:56,flex:'0 0 56px',border:0,borderRadius:28,background:'#2d794f',color:'#FFFFFF',fontSize:14,fontWeight:900,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:9,opacity:(busy||!assets[selected]||!assets.qr||!shareData.hasData)?.55:1}}>{busy?'Creating…':<><ShareGlyph/>Share {labels[selected]} card</>}</button>
             <div style={{height:44,display:'grid',gridTemplateColumns:(showSave&&showCopy?'1fr 1fr':'1fr'),gap:8}}>
               {showSave&&<button type="button" onClick={save} disabled={busy||!assets[selected]||!assets.qr||!shareData.hasData} style={{height:44,border:'1px solid #AEB7B0',borderRadius:22,background:'#FFFFFF',color:'#111111',fontSize:12,fontWeight:800,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7}}><SaveGlyph/>Save image</button>}
               {showCopy&&<button type="button" onClick={copyLink} disabled={busy} style={{height:44,border:'1px solid #AEB7B0',borderRadius:22,background:'#FFFFFF',color:'#111111',fontSize:12,fontWeight:800,display:'inline-flex',alignItems:'center',justifyContent:'center',gap:7}}><LinkGlyph/>Copy link</button>}
