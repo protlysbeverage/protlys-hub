@@ -144,9 +144,13 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
     try{
       if(document.fonts?.ready)await withTimeout(document.fonts.ready,5000,'Share card fonts timed out.');
       await waitForImages(clone);
-      const rendered=await withTimeout(toBlob(clone,{cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}}),18000,'PNG rendering timed out. Please try again.');
+      const rendered=await withTimeout(toBlob(clone,{type:'image/png',cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}}),18000,'PNG rendering timed out. Please try again.');
       if(!rendered)throw new Error('PNG export returned an empty image.');
-      const blob=rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
+      if(rendered.type!=='image/png')throw new Error('PNG export returned '+(rendered.type||'an unknown image type')+'.');
+      const signature=new Uint8Array(await rendered.slice(0,8).arrayBuffer());
+      const pngSignature=[137,80,78,71,13,10,26,10];
+      if(signature.length!==8||!pngSignature.every((byte,index)=>signature[index]===byte))throw new Error('PNG export did not contain a valid PNG image.');
+      const blob=new Blob([rendered],{type:'image/png'});
       cacheRef.current.set(key,blob);
       return blob;
     }finally{holder.remove()}
