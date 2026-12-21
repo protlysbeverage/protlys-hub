@@ -292,10 +292,13 @@ html.protlys-dark .protlys-app .movement-activity-card .movement-health-summary 
   background:#1E221F!important;
   border-color:#3A5A48!important;
 }
-html.protlys-dark .protlys-app .movement-week-bar.active:not(.today),
-html.protlys-dark .protlys-app .movement-week-bar.empty {
+html.protlys-dark .protlys-app .movement-activity-card .movement-week-bars .movement-week-bar.active:not(.today),
+html.protlys-dark .protlys-app .movement-activity-card .movement-week-bars .movement-week-bar.empty {
   background:#68756D!important;
+  background-color:#68756D!important;
+  background-image:none!important;
   border:0!important;
+  opacity:1!important;
 }
 html.protlys-dark .protlys-app .movement-week-bar.active.today {
   background:#2d794f!important;

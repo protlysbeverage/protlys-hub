@@ -436,9 +436,7 @@ export default function AppShell({ children }) {
         const isActive=pathname===item.href;
         const commonProps={key:item.href,className:`nav-btn${isActive?' active':''}`, 'aria-current':isActive?'page':undefined};
         const content=<>{item.icon}<span className="nav-label">{item.label}</span>{item.badge ? <span className="nav-badge" aria-hidden="true" /> : null}</>;
-        return item.href==='/challenges'
-          ? <a {...commonProps} href="/challenges" onClick={e=>{e.stopPropagation();}}>{content}</a>
-          : <Link {...commonProps} href={item.href} onClick={e=>{if(item.href==='/account')setExpandedNav(value=>!value);handleNavClick(item,e);}}>{content}</Link>;
+        return <Link {...commonProps} href={item.href} prefetch={true} onClick={e=>{if(item.href==='/account')setExpandedNav(value=>!value);handleNavClick(item,e);}}>{content}</Link>;
       })}
     </nav>}
   </div>

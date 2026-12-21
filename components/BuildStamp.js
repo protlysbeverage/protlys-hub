@@ -20,6 +20,6 @@ export default function BuildStamp() {
     onContextMenu={event => event.preventDefault()}
     onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDebug(); } }}
     style={{ fontSize: 10, lineHeight: 1.4, color: 'var(--ink-45)', margin: 0, padding: '2px 8px', textAlign: 'center', fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere', touchAction: 'pan-y', userSelect: 'none' }}>
-    Build {build}
+    Hub build {build}
   </div>;
 }

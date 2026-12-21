@@ -1,4 +1,4 @@
-const CACHE_NAME = 'protlys-hub-shell-v7';
+const CACHE_NAME = 'protlys-hub-shell-v8';
 const CACHE_PREFIX = 'protlys-hub-shell-';
 const SHELL_URLS = ['/offline.html', '/protlys-logo-exact.png', '/manifest.webmanifest'];
 const HASHED_ASSET = /-[A-Za-z0-9_-]{6,}\.(?:js|css|woff2?|ttf|otf)$/;
