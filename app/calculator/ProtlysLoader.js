@@ -1,23 +1,16 @@
 'use client';
 
-import { forwardRef, memo, useEffect, useId, useImperativeHandle, useState } from 'react';
+import { forwardRef, memo, useEffect, useImperativeHandle, useState } from 'react';
 
+// Pixel-exact glass layers extracted from the official Protlys logo during the asset workflow.
 const Cup = memo(function Cup({ progress = null, size = 76, className = '' }) {
-  const id = useId().replace(/:/g, '');
-  const clipId = 'protlys-glass-' + id;
-  const level = progress == null ? 0 : Math.max(0, Math.min(100, Number(progress) || 0));
-  const glassPath = 'M18 12 H70 L63 78 Q62 88 54 88 H34 Q26 88 25 78 Z';
+  const level = progress == null ? null : Math.max(0, Math.min(100, Number(progress) || 0));
+  const fillStyle = level == null ? undefined : { clipPath: `inset(${100 - level}% 0 0 0)` };
   return (
-    <svg className={className} width={size} height={size * 1.08} viewBox="0 0 88 96" role="img" aria-label="Protlys glass">
-      <defs><clipPath id={clipId}><path d={glassPath} /></clipPath></defs>
-      <path d={glassPath} fill="var(--protlys-surface)" stroke="var(--protlys-text)" strokeWidth="4" strokeLinejoin="round" />
-      <g clipPath={`url(#${clipId})`}>
-        <rect x="16" y={progress == null ? 12 : 88 - (level * .76)} width="56" height={progress == null ? 78 : level * .76 + 2} fill="var(--protlys-cup-green)" className={progress == null ? 'protlys-cup-liquid' : ''} />
-        {progress == null ? <path d="M17 47q7-4 14 0t14 0t14 0t14 0" fill="none" stroke="var(--protlys-cup-green)" strokeWidth="3" className="protlys-cup-wave" /> : null}
-      </g>
-      <path d={glassPath} fill="none" stroke="var(--protlys-text)" strokeWidth="4" strokeLinejoin="round" />
-      <text x="44" y="61" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="43" fontWeight="900" fill="var(--protlys-text)">P</text>
-    </svg>
+    <span className={'protlys-cup-art ' + className} style={{ width: size, height: size * 1.32 }} role="img" aria-label="Protlys glass">
+      <img className={'protlys-cup-fill' + (level == null ? ' is-animated' : '')} src="/protlys-glass-fill.png" alt="" draggable="false" style={fillStyle} />
+      <img className="protlys-cup-outline" src="/protlys-glass-outline.png" alt="" draggable="false" />
+    </span>
   );
 });
 
