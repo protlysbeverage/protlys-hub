@@ -282,3 +282,34 @@ html.protlys-dark .protlys-cup-outline {filter:brightness(0) invert(1);}
 html.protlys-dark [style*="#1B211C"],html.protlys-dark [style*="#202520"],html.protlys-dark [style*="#232924"],html.protlys-dark [style*="#323A33"]{background-color:#151815!important;}
 html.protlys-dark [style*="#D7DDD8"],html.protlys-dark [style*="#AEB7B0"],html.protlys-dark [style*="#465047"],html.protlys-dark [style*="rgba(255,255,255,.15)"]{border-color:#292D29!important;}
 html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"]{color:#2d794f!important;border-color:#2d794f!important;}
+
+
+/* Recent activity chart: improve dark-only contrast without changing light mode. */
+html.protlys-dark .protlys-app .movement-activity-card {
+  background:#1E221F!important;
+  border-color:#3A5A48!important;
+}
+html.protlys-dark .protlys-app .movement-activity-card .movement-health-summary {
+  background:#1E221F!important;
+  border-color:#3A5A48!important;
+}
+html.protlys-dark .protlys-app .movement-week-bar.active {
+  background:#2d794f!important;
+}
+html.protlys-dark .protlys-app .movement-week-bar.empty {
+  background:#3A5A48!important;
+}
+html.protlys-dark .protlys-app .movement-week-value,
+html.protlys-dark .protlys-app .movement-week-day {
+  color:#B5BBB6!important;
+}
+html.protlys-dark .protlys-app .movement-calendar-day.active {
+  background:#2d794f!important;
+  color:#FFFFFF!important;
+  border-color:#2d794f!important;
+}
+html.protlys-dark .protlys-app .movement-calendar-day:not(.active) {
+  background:#1E221F!important;
+  color:#B5BBB6!important;
+  border-color:#3A5A48!important;
+}
