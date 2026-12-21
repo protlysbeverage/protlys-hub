@@ -281,7 +281,6 @@ html.protlys-dark .protlys-app .btn-primary[aria-disabled="true"] {
 html.protlys-dark .protlys-cup-outline {filter:brightness(0) invert(1);}
 html.protlys-dark [style*="#1B211C"],html.protlys-dark [style*="#202520"],html.protlys-dark [style*="#232924"],html.protlys-dark [style*="#323A33"]{background-color:#151815!important;}
 html.protlys-dark [style*="#D7DDD8"],html.protlys-dark [style*="#AEB7B0"],html.protlys-dark [style*="#465047"],html.protlys-dark [style*="rgba(255,255,255,.15)"]{border-color:#292D29!important;}
-html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"],html.protlys-dark [style*="#2d794f"]{color:#2d794f!important;border-color:#2d794f!important;}
 
 
 /* Recent activity chart: improve dark-only contrast without changing light mode. */
@@ -312,4 +311,18 @@ html.protlys-dark .protlys-app .movement-calendar-day:not(.active) {
   background:#1E221F!important;
   color:#B5BBB6!important;
   border-color:#3A5A48!important;
+}
+
+/* Keep small dark-theme accent text legible without introducing another green. */
+html.protlys-dark .protlys-app .link-btn,
+html.protlys-dark .protlys-app .find-a,
+html.protlys-dark .protlys-app .eyebrow,
+html.protlys-dark .protlys-app .section-kicker,
+html.protlys-dark .protlys-app .movement-day-ring-center,
+html.protlys-dark .protlys-app .movement-today-pill,
+html.protlys-dark .protlys-app .option-card[aria-pressed="true"],
+html.protlys-dark .protlys-app .calculator-option[aria-pressed="true"],
+html.protlys-dark .protlys-app .option-card[aria-pressed="true"] small,
+html.protlys-dark .protlys-app .calculator-option[aria-pressed="true"] small {
+  color:#B5BBB6!important;
 }
