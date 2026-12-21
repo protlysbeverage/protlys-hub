@@ -105,9 +105,10 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     if(busy)return;setBusy(true);setMessage('');
     try{
       const blob=await exportBlob();
-      if(window.ProtlysNative?.shareImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(native?.shareImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.shareImage(encoded,'image/png','Protlys post', 'See this post on Protlys: '+publicUrl(post.id)))throw new Error('Native sharing is unavailable.');
+        if(!native.shareImage(encoded,'image/png','Protlys post', 'See this post on Protlys: '+publicUrl(post.id)))throw new Error('Native sharing is unavailable.');
       }else{
         const file=new File([blob],'protlys-post-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})))await navigator.share({files:[file],title:'Protlys post',text:'See this post on Protlys.',url:publicUrl(post.id)});
@@ -119,9 +120,10 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
     if(busy)return;setBusy(true);setMessage('');
     try{
       const blob=await exportBlob();
-      if(window.ProtlysNative?.saveImage){
+      const native=window.ProtlysNative||window.ProtlysAndroid;
+      if(native?.saveImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
+        if(!native.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
       }else{
         const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);setMessage('Image saved.');
@@ -171,7 +173,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       </div>
 
       <div style={{height:116,flex:'0 0 116px',display:'flex',flexDirection:'column',justifyContent:'flex-end',gap:8,position:'relative',zIndex:20,background:themeIsDark?'#121513':'#F7F8F6'}}>
-        <button type="button" onClick={share} disabled={busy||!assets.qr} style={{height:56,border:0,borderRadius:28,background:'#2d794f',color:'#FFFFFF',fontSize:14,fontWeight:900,opacity:(busy||!assets.qr)?.6:1}}>{busy?'Preparing…':'Share card'}</button>
+        <button type="button" onClick={share} disabled={busy||!assets.qr} style={{height:56,border:0,borderRadius:28,background:'#2d794f',color:'#FFFFFF',fontSize:14,fontWeight:900,opacity:(busy||!assets.qr)?.6:1}}>{busy?'Creating…':'Share card'}</button>
         <div style={{height:44,display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
           <button type="button" onClick={save} disabled={busy} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Save image</button>
           <button type="button" onClick={copyLink} style={{height:44,border:'1px solid '+(themeIsDark?'#292D29':'#AEB7B0'),borderRadius:22,background:themeIsDark?'#151815':'#fff',color:themeIsDark?'#fff':'#111',fontSize:12,fontWeight:900}}>Copy link</button>
