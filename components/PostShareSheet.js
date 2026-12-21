@@ -84,7 +84,9 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       const measured=Math.ceil(clone.getBoundingClientRect().height);
       const height=Math.min(1600,Math.max(1,measured));
       const dataUrl=await toPng(clone,{cacheBust:true,pixelRatio:3,width:360,height,style:{width:'360px',transform:'none'}});
-      const blob=await (await fetch(dataUrl)).blob();
+      const rendered=await (await fetch(dataUrl)).blob();
+      const blob=new Blob([rendered],{type:'image/png'});
+      if(!blob.size)throw new Error('PNG export is empty.');
       return blob;
     }finally{holder.remove()}
   }
@@ -111,7 +113,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       }else{
         const file=new File([blob],'protlys-post-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})))await navigator.share({files:[file],title:'Protlys post',text:'See this post on Protlys.',url:publicUrl(post.id)});
-        else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+        else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
       }
     }catch(e){if(e?.name!=='AbortError')setMessage('Could not share the card.')}finally{setBusy(false)}
   }
@@ -124,7 +126,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
         if(!window.ProtlysNative.saveImage(encoded,'protlys-post-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
       }else{
-        const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);setMessage('Image saved.');
+        const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='protlys-post-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);setMessage('Image saved.');
       }
     }catch{setMessage('Could not save the card.')}finally{setBusy(false)}
   }
