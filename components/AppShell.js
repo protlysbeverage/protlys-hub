@@ -196,7 +196,7 @@ export default function AppShell({ children }) {
       height:32px;
       transform:translateX(-50%);
       border-radius:999px;
-      background:rgba(46,158,91,.14);
+      background:rgba(107,203,69,.14);
     }
     .protlys-app .bottom-nav .nav-btn {
       position:relative;

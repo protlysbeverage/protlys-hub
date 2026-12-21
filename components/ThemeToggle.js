@@ -34,10 +34,15 @@ export default function ThemeToggle() {
     const preferred = safeReadTheme();
     setDark(preferred === 'dark');
     applyTheme(preferred);
-    const syncNativeTheme = () => { try { window.ProtlysNative?.setTheme?.(preferred); } catch {} };
+    const root = document.documentElement;
+    const syncFromRoot = () => setDark(root.dataset.theme === 'dark' || root.classList.contains('protlys-dark'));
+    syncFromRoot();
+    const observer = new MutationObserver(syncFromRoot);
+    observer.observe(root, { attributes:true, attributeFilter:['class','data-theme'] });
+    const syncNativeTheme = () => { try { window.ProtlysNative?.setTheme?.(root.dataset.theme === 'dark' || root.classList.contains('protlys-dark') ? 'dark' : 'light'); } catch {} };
     syncNativeTheme();
     window.addEventListener('protlys:native-ready', syncNativeTheme);
-    return () => window.removeEventListener('protlys:native-ready', syncNativeTheme);
+    return () => { observer.disconnect(); window.removeEventListener('protlys:native-ready', syncNativeTheme); };
   }, []);
   function toggle() {
     const next = dark ? 'light' : 'dark';
