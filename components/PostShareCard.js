@@ -1,9 +1,9 @@
 'use client';
 
 const THEMES = {
-  dark: { panel:'#0D0F0E', surface:'#151815', text:'#F7F8F6', muted:'rgba(247,248,246,.58)', line:'rgba(247,248,246,.14)', accent:'#6BCB45', footer:'#101310' },
-  light: { panel:'#F7F8F6', surface:'#FFFFFF', text:'#111311', muted:'rgba(17,19,17,.58)', line:'rgba(17,19,17,.12)', accent:'#4F9F35', footer:'#FFFFFF' },
-  surface: { panel:'#151815', surface:'#1D211E', text:'#F7F8F6', muted:'rgba(247,248,246,.58)', line:'rgba(247,248,246,.14)', accent:'#6BCB45', footer:'#151815' },
+  dark: { panel:'#0D0F0E', surface:'#151815', text:'#F7F8F6', muted:'rgba(247,248,246,.58)', line:'rgba(247,248,246,.14)', accent:'#2d794f', footer:'#101310' },
+  light: { panel:'#F7F8F6', surface:'#FFFFFF', text:'#111311', muted:'rgba(17,19,17,.58)', line:'rgba(17,19,17,.12)', accent:'#2d794f', footer:'#FFFFFF' },
+  surface: { panel:'#151815', surface:'#1D211E', text:'#F7F8F6', muted:'rgba(247,248,246,.58)', line:'rgba(247,248,246,.14)', accent:'#2d794f', footer:'#151815' },
 };
 
 function initials(name='Protlys Member') {
@@ -55,7 +55,7 @@ function StatBoxes({stats,t}) {
   </div>;
 }
 function Avatar({name,url,showPhoto,size=42,t}) {
-  return <div style={{width:size,height:size,borderRadius:size/2,flex:`0 0 ${size}px`,overflow:'hidden',background:t.accent,color:'#111',display:'grid',placeItems:'center',fontWeight:900,fontSize:size*.36}}>
+  return <div style={{width:size,height:size,borderRadius:size/2,flex:`0 0 ${size}px`,overflow:'hidden',background:t.accent,color:'#FFFFFF',display:'grid',placeItems:'center',fontWeight:900,fontSize:size*.36}}>
     {showPhoto&&url?<img src={url} alt="" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>:initials(name)}
   </div>;
 }
