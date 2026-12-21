@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const LOOKS = {
-  dark: { bg:'#232924', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#6BCB45', tint:'rgba(107,203,69,.12)', dim:'rgba(107,203,69,.28)', future:'rgba(255,255,255,.35)', glow:true },
-  light:{ bg:'#F7F8F6', text:'#111111', muted:'rgba(17,17,17,.58)', accent:'#4F9F35', tint:'rgba(79,159,53,.12)', dim:'rgba(79,159,53,.28)', future:'rgba(17,17,17,.35)', glow:false },
-  surface:{ bg:'#323A33', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#6BCB45', tint:'rgba(107,203,69,.12)', dim:'rgba(107,203,69,.28)', future:'rgba(255,255,255,.35)', glow:true },
+  dark: { bg:'#232924', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(255,255,255,.35)', glow:true },
+  light:{ bg:'#F7F8F6', text:'#111111', muted:'rgba(17,17,17,.58)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(17,17,17,.35)', glow:false },
+  surface:{ bg:'#323A33', text:'#FFFFFF', muted:'rgba(255,255,255,.62)', accent:'#2d794f', tint:'rgba(45,121,79,.12)', dim:'rgba(45,121,79,.28)', future:'rgba(255,255,255,.35)', glow:true },
 };
 
 const TYPE_BY_METRIC={steps_today:'steps',this_week:'steps',distance:'dist',movement_days:'days',current_streak:'cstreak',best_streak:'streak',movement_calendar:'cal',lifetime_steps:'life',protein_today:'ptoday',protein_target:'ptarget'};
@@ -61,7 +61,7 @@ function Heatmap({days=[],highlight=[],look,monthGrid=false}){
     const cells=Array.isArray(days)?days:[];
     return <div style={{width:296,height:262,display:'grid',gridTemplateColumns:'repeat(7,38px)',gridAutoRows:'38px',gap:5}}>
       {['S','M','T','W','T','F','S'].map((d,i)=><div key={'w'+i} style={{height:38,display:'flex',alignItems:'center',justifyContent:'center',fontSize:9,fontWeight:800,color:look.muted}}>{d}</div>)}
-      {cells.map((day,i)=>day?.key ? <div key={day.key} style={{width:38,height:38,borderRadius:5,background:day.logged?look.accent:look.tint,color:day.logged?'#111111':look.text,border:day.future?'1px dashed '+look.future:'none',outline:day.today?'2px solid '+look.accent:'none',outlineOffset:day.today?2:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800,position:'relative'}}>{day.day}{day.day===1&&<span style={{position:'absolute',top:3,left:4,fontSize:7,color:day.logged?'rgba(17,17,17,.7)':look.muted}}>{day.monthLabel}</span>}</div>:<div key={'b'+i} />)}
+      {cells.map((day,i)=>day?.key ? <div key={day.key} style={{width:38,height:38,borderRadius:5,background:day.logged?look.accent:look.tint,color:day.logged?'#FFFFFF':look.text,border:day.future?'1px dashed '+look.future:'none',outline:day.today?'2px solid '+look.accent:'none',outlineOffset:day.today?2:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800,position:'relative'}}>{day.day}{day.day===1&&<span style={{position:'absolute',top:3,left:4,fontSize:7,color:day.logged?'rgba(17,17,17,.7)':look.muted}}>{day.monthLabel}</span>}</div>:<div key={'b'+i} />)}
     </div>;
   }
   const cells=(days||[]).slice(-35);
@@ -73,7 +73,7 @@ function Heatmap({days=[],highlight=[],look,monthGrid=false}){
     <div style={{width:296,height:210,display:'grid',gridTemplateColumns:'repeat(7,38px)',gridTemplateRows:'repeat(5,38px)',columnGap:5,rowGap:5}}>
       {cells.map((day,i)=>{
         const logged=Boolean(day?.logged??day?.active), future=Boolean(day?.future), strong=highlighted.size===0||highlighted.has(day.key);
-        return <div key={day?.key||i} style={{width:38,height:38,borderRadius:5,background:logged?(strong?look.accent:look.dim):look.tint,color:logged?'#111111':look.text,border:future?'1px dashed '+look.future:'none',outline:day?.today?'2px solid '+look.accent:'none',outlineOffset:day?.today?2:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800,position:'relative'}}>
+        return <div key={day?.key||i} style={{width:38,height:38,borderRadius:5,background:logged?(strong?look.accent:look.dim):look.tint,color:logged?'#FFFFFF':look.text,border:future?'1px dashed '+look.future:'none',outline:day?.today?'2px solid '+look.accent:'none',outlineOffset:day?.today?2:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:800,position:'relative'}}>
           {(day?.monthChanged||i===0)&&<span style={{position:'absolute',top:4,left:4,fontSize:7,fontWeight:800,color:logged?'rgba(17,17,17,.7)':look.muted}}>{day.monthLabel}</span>}
           <span>{day?.day}</span>
         </div>;
@@ -140,9 +140,9 @@ function meditationDateLabel(value){
 }
 
 const MEDITATION_PALETTES={
-  mist:{bg:'linear-gradient(145deg,#F4F7F2 0%,#E3ECE0 52%,#D4E3D0 100%)',ink:'#1E2A22',muted:'rgba(30,42,34,.58)',accent:'#4F9F35',soft:'rgba(79,159,53,.12)',ring:'rgba(79,159,53,.24)'},
-  dusk:{bg:'linear-gradient(145deg,#1B231E 0%,#131815 52%,#0D0F0E 100%)',ink:'#EAF1E8',muted:'rgba(234,241,232,.58)',accent:'#6BCB45',soft:'rgba(107,203,69,.11)',ring:'rgba(107,203,69,.28)'},
-  dawn:{bg:'linear-gradient(145deg,#FBF8F1 0%,#F3EEE2 52%,#E6EDDD 100%)',ink:'#2B2A24',muted:'rgba(43,42,36,.58)',accent:'#4F9F35',soft:'rgba(79,159,53,.12)',ring:'rgba(79,159,53,.24)'}
+  mist:{bg:'linear-gradient(145deg,#F4F7F2 0%,#E3ECE0 52%,#D4E3D0 100%)',ink:'#1E2A22',muted:'rgba(30,42,34,.58)',accent:'#2d794f',soft:'rgba(45,121,79,.12)',ring:'rgba(45,121,79,.24)'},
+  dusk:{bg:'linear-gradient(145deg,#1B231E 0%,#131815 52%,#0D0F0E 100%)',ink:'#EAF1E8',muted:'rgba(234,241,232,.58)',accent:'#2d794f',soft:'rgba(45,121,79,.11)',ring:'rgba(45,121,79,.28)'},
+  dawn:{bg:'linear-gradient(145deg,#FBF8F1 0%,#F3EEE2 52%,#E6EDDD 100%)',ink:'#2B2A24',muted:'rgba(43,42,36,.58)',accent:'#2d794f',soft:'rgba(45,121,79,.12)',ring:'rgba(45,121,79,.24)'}
 };
 
 function pluralize(value,singular,plural=singular+'s'){return Number(value)===1?singular:plural}
@@ -231,7 +231,7 @@ export default function ShareCard({type='steps',metric,data={},username='',avata
   const visual=data.visual||{};
   const challenge=data.challenge||{};
   return <div data-protlys-share-card="true" style={{width:360,height:640,boxSizing:'border-box',position:'relative',overflow:'hidden',background:palette.bg,color:palette.text,padding:'30px 24px 34px',display:'flex',flexDirection:'column',fontFamily:'Archivo,system-ui,sans-serif',isolation:'isolate'}}>
-    {palette.glow&&<><div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(circle at 100% 0%,rgba(107,203,69,.18),rgba(107,203,69,.05) 24%,transparent 52%)'}}/><div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(circle at 0% 100%,rgba(107,203,69,.12),transparent 48%)'}}/></>}
+    {palette.glow&&<><div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(circle at 100% 0%,rgba(45,121,79,.18),rgba(45,121,79,.05) 24%,transparent 52%)'}}/><div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(circle at 0% 100%,rgba(45,121,79,.12),transparent 48%)'}}/></>}
     <div style={{height:32,flex:'0 0 32px',display:'flex',alignItems:'center',justifyContent:'space-between',position:'relative',zIndex:1}}>
       <img src={logoDataUrl} alt="Protlys" style={{display:'block',width:112,height:30,flex:'0 0 auto',objectFit:'contain',objectPosition:'left center'}}/>
       <div style={{fontSize:12,fontWeight:800,color:palette.muted,whiteSpace:'nowrap'}}>{formatDate()}</div>
