@@ -35,6 +35,7 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
   const [cardHeight,setCardHeight]=useState(0);
   const previewRef=useRef(null);
   const cardRef=useRef(null);
+  const exportCacheRef=useRef(null);
 
   useEffect(()=>setMounted(true),[]);
   useEffect(()=>{
@@ -72,6 +73,8 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
   const scale=typeof window==='undefined'?1:Math.max(0.3,Math.min(1,(window.innerWidth-32)/360,availableHeight()/(Math.max(cardHeight,1))));
   
   async function exportBlob(){
+    const cacheKey=String(post?.id||'')+'|'+theme+'|'+cardHeight;
+    if(exportCacheRef.current?.key===cacheKey)return exportCacheRef.current.blob;
     const source=cardRef.current?.querySelector('[data-protlys-post-card="true"]');
     if(!source)throw new Error('Post card is not mounted.');
     const holder=document.createElement('div');
@@ -85,9 +88,18 @@ export default function PostShareSheet({open,onClose,post,replies=[],currentUser
       const height=Math.min(1600,Math.max(1,measured));
       const rendered=await toBlob(clone,{cacheBust:true,pixelRatio:3,width:360,height,style:{width:'360px',transform:'none'}});
       if(!rendered)throw new Error('PNG export returned an empty image.');
-      return rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
+      const png=rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
+      exportCacheRef.current={key:cacheKey,blob:png};
+      return png;
     }finally{holder.remove()}
   }
+  useEffect(()=>{
+    if(!open||!assets.qr||!cardHeight)return;
+    let cancelled=false;
+    const frame=requestAnimationFrame(()=>{if(!cancelled)exportBlob().catch(error=>console.error('[Protlys Post Share] pre-render failed',error));});
+    return()=>{cancelled=true;cancelAnimationFrame(frame)};
+  },[open,theme,assets,cardHeight,post?.id]);
+
   async function blobToBase64(blob) {
     return await new Promise((resolve, reject) => {
       const reader = new FileReader();
