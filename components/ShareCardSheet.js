@@ -2,7 +2,7 @@
 
 import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { toPng } from 'html-to-image';
+import { toBlob } from 'html-to-image';
 import QRCode from 'qrcode';
 import ShareCard from './ShareCard';
 
@@ -143,8 +143,9 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
     try{
       if(document.fonts?.ready)await document.fonts.ready;
       await waitForImages(clone);
-      const dataUrl=await toPng(clone,{cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}});
-      const blob=await (await fetch(dataUrl)).blob();
+      const rendered=await toBlob(clone,{cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}});
+      if(!rendered)throw new Error('PNG export returned an empty image.');
+      const blob=rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
       cacheRef.current.set(key,blob);
       return blob;
     }finally{holder.remove()}
@@ -177,11 +178,11 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
       const blob=await createExportBlob(selected);
       if(window.ProtlysNative?.shareImage){
         const encoded=await blobToBase64(blob);
-        if(!window.ProtlysNative.shareImage(encoded,'image/png','My Protlys progress'))throw new Error('Native sharing is unavailable.');
+        if(!window.ProtlysNative.shareImage(encoded,'image/png','My Protlys progress',publicShareUrl(shareData.metric,shareData)))throw new Error('Native sharing is unavailable.');
       }else{
         const file=new File([blob],'protlys-share-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'My Protlys progress'})}
-        else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+        else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
       }
     }catch(error){if(error?.name!=='AbortError'){console.error('[Protlys ShareSheet] share failed',error);setMessage('Could not share the card.')}}finally{setBusy(false)}
   }
@@ -195,7 +196,7 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
         if(!window.ProtlysNative.saveImage(encoded,'protlys-share-card.png','image/png'))throw new Error('Native image saving is unavailable.');
         setMessage('Image saved to Pictures/Protlys.');
       }else{
-        const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setMessage('Image saved.');
+        const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setMessage('Image saved.');
       }
     }catch(error){console.error('[Protlys ShareSheet] save failed',error);setMessage('Could not save the share card.')}finally{setBusy(false)}
   }

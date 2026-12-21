@@ -25,6 +25,7 @@ function applyTheme(theme) {
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0D0F0E' : '#F7F8F6');
     document.querySelector('.protlys-app')?.classList.toggle('theme-dark', isDark);
+    window.dispatchEvent(new CustomEvent('protlys:theme-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
   } catch {}
 }
 export default function ThemeToggle() {

@@ -40,6 +40,7 @@ export default function AppShell({ children }) {
   const [signingOut,setSigningOut]=useState(false);
   const [signOutError,setSignOutError]=useState('');
   useEffect(()=>{const onOverlay=e=>setOverlayOpen(Boolean(e.detail?.open));window.addEventListener('protlys:overlay',onOverlay);return()=>window.removeEventListener('protlys:overlay',onOverlay)},[]);
+  useEffect(()=>{const syncTheme=()=>setDarkTheme(document.documentElement.dataset.theme==='dark');syncTheme();window.addEventListener('protlys:theme-change',syncTheme);return()=>window.removeEventListener('protlys:theme-change',syncTheme)},[]);
   useEffect(()=>{setMenuOpen(false);setSignOutConfirm(false);setSignOutError('')},[pathname]);
   async function handleMenuSignOut(){
     if(!signOutConfirm){setSignOutConfirm(true);setSignOutError('');return;}
