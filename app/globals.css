@@ -986,11 +986,13 @@ body{min-height:100dvh}
 .protlys-loader-offline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px;text-align:center;color:var(--protlys-text)}
 .protlys-loader-offline span{font-size:12px;color:var(--protlys-muted)}
 .protlys-loader-offline button{margin-top:5px;border:0;border-radius:999px;padding:10px 18px;background:var(--protlys-green);color:#111;font-weight:800}
-.protlys-cup-liquid{transform-box:fill-box;transform-origin:center;animation:protlys-cup-fill 2.1s ease-in-out infinite alternate}
-.protlys-cup-wave{animation:protlys-cup-wave 1.2s linear infinite}
+.protlys-cup-art{position:relative;display:inline-block;flex:none;overflow:visible;vertical-align:middle}
+.protlys-cup-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.protlys-cup-fill{z-index:1;transform-origin:center bottom}
+.protlys-cup-fill.is-animated{animation:protlys-cup-fill 2.1s ease-in-out infinite alternate}
+.protlys-cup-outline{z-index:2}
 @keyframes protlys-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
-@keyframes protlys-cup-fill{from{transform:translateY(24px)}to{transform:translateY(-36px)}}
-@keyframes protlys-cup-wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-cup-liquid,.protlys-cup-wave{animation:none}.protlys-loader-track>span{transition:none}}
+@keyframes protlys-cup-fill{from{transform:translateY(4px)}to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-cup-fill.is-animated{animation:none}.protlys-loader-track>span{transition:none}}
 
-.protlys-loader-inline .protlys-loader-mascot{width:32px;height:35px;margin:0;flex:0 0 32px}.protlys-loader-inline .protlys-loader-svg{width:32px;height:35px;max-width:32px}
+.protlys-loader-inline .protlys-loader-mascot{width:32px;height:42px;margin:0;flex:0 0 32px}.protlys-loader-inline .protlys-loader-svg{width:32px;height:42px;max-width:32px}
