@@ -58,11 +58,11 @@ export default function AppShell({ children }) {
   useEffect(()=>{const sync=()=>setChatMode(pathname==='/challenges'&&window.location.hash.startsWith('#group='));sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);const timer=window.setInterval(sync,250);return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync);window.clearInterval(timer)}},[pathname]);
   useEffect(() => {
     const root = document.documentElement;
-    const sync = () => setDarkTheme(root.classList.contains('protlys-dark'));
+    const sync = () => setDarkTheme(root.dataset.theme === 'dark' || root.classList.contains('protlys-dark'));
     sync();
     const observer = new MutationObserver(sync);
 
-    observer.observe(root, { attributes:true, attributeFilter:['class'] });
+    observer.observe(root, { attributes:true, attributeFilter:['class','data-theme'] });
 
     return () => observer.disconnect();
   }, []);
