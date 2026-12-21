@@ -989,10 +989,10 @@ body{min-height:100dvh}
 .protlys-cup-art{position:relative;display:inline-block;flex:none;overflow:visible;vertical-align:middle}
 .protlys-cup-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .protlys-cup-fill{z-index:1;transform-origin:center bottom}
-.protlys-cup-fill.is-animated{animation:protlys-cup-fill 2.1s ease-in-out infinite alternate}
+
 .protlys-cup-outline{z-index:2}
 @keyframes protlys-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
-@keyframes protlys-cup-fill{from{transform:translateY(4px)}to{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-cup-fill.is-animated{animation:none}.protlys-loader-track>span{transition:none}}
+
+@media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-loader-track>span{transition:none}}
 
 .protlys-loader-inline .protlys-loader-mascot{width:32px;height:42px;margin:0;flex:0 0 32px}.protlys-loader-inline .protlys-loader-svg{width:32px;height:42px;max-width:32px}
