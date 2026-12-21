@@ -9,8 +9,7 @@ Protlys Hub is a mobile-first movement, protein-goal and community product. The 
 - Dark background: #0D0F0E
 - Dark surface: #151815
 - Light background: #F7F8F6
-- Brand green: #6BCB45
-- Light-theme green: #4F9F35
+- Brand green: #2d794f
 - Primary text: #111111 on light, #FFFFFF on dark
 - Muted text: use reduced-opacity versions of the primary text
 - Do not introduce new accent colors unless a semantic state requires one.
