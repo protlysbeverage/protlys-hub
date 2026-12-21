@@ -967,7 +967,7 @@ html.protlys-dark .protlys-fullscreen .challenge-preview{background:var(--fs-pre
 
 
 /* Protlys global theme tokens: light is the explicit default, independent of OS appearance. */
-:root{--protlys-bg:#F7F8F6;--protlys-surface:#FFFFFF;--protlys-text:#111111;--protlys-border:#D9DDD8;--protlys-muted:#6F756F;--protlys-green:#6BCB45;--protlys-cup-green:#2E7D4F;color-scheme:light}
+:root{--protlys-bg:#F7F8F6;--protlys-surface:#FFFFFF;--protlys-text:#111111;--protlys-border:#D9DDD8;--protlys-muted:#6F756F;--protlys-green:#6BCB45;--protlys-cup-green:#6BCB45;color-scheme:light}
 html[data-theme="dark"]{--protlys-bg:#0D0F0E;--protlys-surface:#151815;--protlys-text:#F7F8F6;--protlys-border:#292D29;--protlys-muted:#9AA19A;color-scheme:dark}
 html,body{background:var(--protlys-bg)!important;color:var(--protlys-text)}
 body{min-height:100dvh}
