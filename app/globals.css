@@ -996,3 +996,13 @@ body{min-height:100dvh}
 @media(prefers-reduced-motion:reduce){.protlys-loader-track>span.is-looping{animation:none;width:72%}.protlys-loader-track>span{transition:none}}
 
 .protlys-loader-inline .protlys-loader-mascot{width:32px;height:42px;margin:0;flex:0 0 32px}.protlys-loader-inline .protlys-loader-svg{width:32px;height:42px;max-width:32px}
+
+
+/* Dark-mode member profile chart: visible baseline bars and a clearly outlined highlight. */
+html.protlys-dark .member-sheet-portal .member-chart-bar { background:#68756D!important; border-color:transparent!important; }
+html.protlys-dark .member-sheet-portal .member-chart-bar.today,
+html.protlys-dark .member-sheet-portal .member-chart-bar.selected { background:#2d794f!important; border:2px solid #FFFFFF!important; box-shadow:0 0 0 1px #0D0F0E!important; }
+html.protlys-dark .member-sheet-portal .member-chart-value,
+html.protlys-dark .member-sheet-portal .member-chart-labels strong,
+html.protlys-dark .member-sheet-portal .member-chart-labels span { color:#DDE4DE!important; }
+html.protlys-dark .member-sheet-portal .member-chart-labels .today strong { color:#FFFFFF!important; }

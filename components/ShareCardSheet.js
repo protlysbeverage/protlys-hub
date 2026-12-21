@@ -20,8 +20,9 @@ function publicShareUrl(metric,data){
 function ShareGlyph(){return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="m8 11 7.8-4.6M8 13l7.8 4.6"/></svg>}
 function SaveGlyph(){return <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 4v5h8V4M8 20v-6h8v6"/></svg>}
 function LinkGlyph(){return <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07.07l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.07-.07l-2 2A5 5 0 0 0 12 20l1.15-1.15"/></svg>}
+function withTimeout(promise,ms,message){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(message)),ms)})]).finally(()=>window.clearTimeout(timer))}
 function assetDataUrl(path){return fetch(path,{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('Unable to load '+path);return r.blob()}).then(blob=>new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(blob)}))}
-async function waitForImages(node){await Promise.all([...node.querySelectorAll('img')].map(async img=>{if(img.decode)try{await img.decode();return}catch{}if(img.complete)return;await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})}))}
+async function waitForImages(node){await withTimeout(Promise.all([...node.querySelectorAll('img')].map(async img=>{if(img.decode)try{await img.decode();return}catch{}if(img.complete)return;await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})})),6000,'Share card images did not finish loading.');}
 function computeScale(cardWidth=360,cardHeight=640,availableWidth,availableHeight){
   if(typeof window==='undefined')return 1;
   const width=Number(availableWidth)||window.innerWidth-32;
@@ -141,9 +142,9 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
     clone.style.width=cardWidth+'px';clone.style.height=cardHeight+'px';clone.style.transform='none';clone.style.transformOrigin='top left';clone.style.overflow='hidden';
     holder.appendChild(clone);document.body.appendChild(holder);
     try{
-      if(document.fonts?.ready)await document.fonts.ready;
+      if(document.fonts?.ready)await withTimeout(document.fonts.ready,5000,'Share card fonts timed out.');
       await waitForImages(clone);
-      const rendered=await toBlob(clone,{cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}});
+      const rendered=await withTimeout(toBlob(clone,{cacheBust:true,pixelRatio:3,width:cardWidth,height:cardHeight,style:{width:cardWidth+'px',height:cardHeight+'px',transform:'none',overflow:'hidden'}}),18000,'PNG rendering timed out. Please try again.');
       if(!rendered)throw new Error('PNG export returned an empty image.');
       const blob=rendered.type==='image/png'?rendered:new Blob([rendered],{type:'image/png'});
       cacheRef.current.set(key,blob);
@@ -159,7 +160,7 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
   },[open,mounted,selected,assets,shareData,username,avatarUrl]);
 
   async function blobToBase64(blob) {
-    return await new Promise((resolve, reject) => {
+    return await withTimeout(new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
         const value = String(reader.result || '');
@@ -168,39 +169,41 @@ function ShareCardSheetInner({open,onClose,data=null,metric,value,unit,label,sub
       };
       reader.onerror = () => reject(reader.error || new Error('Could not prepare image.'));
       reader.readAsDataURL(blob);
-    });
+    }),12000,'PNG encoding timed out. Please try again.');
   }
 
   async function share(){
     if(busy||!shareData.hasData)return;
     setBusy(true);setMessage('');
     try{
-      const blob=await createExportBlob(selected);
+      const blob=await withTimeout(createExportBlob(selected),25000,'PNG creation timed out. Please try again.');
       const native=window.ProtlysNative||window.ProtlysAndroid;
       if(window.ProtlysNative?.shareImage || window.ProtlysAndroid?.shareImage){
         const encoded=await blobToBase64(blob);
-        if(!native.shareImage(encoded,'image/png','My Protlys progress',publicShareUrl(shareData.metric,shareData)))throw new Error('Native sharing is unavailable.');
+        const result=await withTimeout(native.shareImage(encoded,'image/png','My Protlys progress',publicShareUrl(shareData.metric,shareData)),25000,'Android share sheet timed out. Please try again.');
+        if(result===false)throw new Error('Android could not open the share sheet.');
       }else{
         const file=new File([blob],'protlys-share-card.png',{type:'image/png'});
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'My Protlys progress'})}
         else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
       }
-    }catch(error){if(error?.name!=='AbortError'){console.error('[Protlys ShareSheet] share failed',error);setMessage('Could not share the card.')}}finally{setBusy(false)}
+    }catch(error){if(error?.name!=='AbortError'){console.error('[Protlys ShareSheet] share failed',error);setMessage(error?.message||'Could not share the card.')}}finally{setBusy(false)}
   }
   async function save(){
     if(busy||!shareData.hasData)return;
     setBusy(true);setMessage('');
     try{
-      const blob=await createExportBlob(selected);
+      const blob=await withTimeout(createExportBlob(selected),25000,'PNG creation timed out. Please try again.');
       const native=window.ProtlysNative||window.ProtlysAndroid;
       if(window.ProtlysNative?.saveImage || window.ProtlysAndroid?.saveImage){
         const encoded=await blobToBase64(blob);
-        if(!native.saveImage(encoded,'protlys-share-card.png','image/png'))throw new Error('Native image saving is unavailable.');
-        setMessage('Image saved to Pictures/Protlys.');
+        const result=await withTimeout(native.saveImage(encoded,'protlys-share-card.png','image/png'),25000,'Android Gallery save timed out. Please try again.');
+        if(result===false)throw new Error('Android could not save the PNG to Gallery.');
+        setMessage(typeof result==='string'&&result?result:'Image saved to Pictures/Protlys.');
       }else{
         const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='protlys-share-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setMessage('Image saved.');
       }
-    }catch(error){console.error('[Protlys ShareSheet] save failed',error);setMessage('Could not save the share card.')}finally{setBusy(false)}
+    }catch(error){console.error('[Protlys ShareSheet] save failed',error);setMessage(error?.message||'Could not save the share card.')}finally{setBusy(false)}
   }
   async function copyLink(){try{await navigator.clipboard.writeText(publicShareUrl(shareData.metric,shareData));setMessage('Link copied.')}catch(error){console.error('[Protlys ShareSheet] copy failed',error);setMessage('Could not copy the link.')}}
   function touchStart(e){touchStartRef.current=e.touches?.[0]?.clientY??null}
